@@ -90,3 +90,18 @@
   color: var(--accent);
   background: var(--accent-soft);
 }
+
+.backToday {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+}
+
+.backToday::before {
+  content: "↩ ";
+}

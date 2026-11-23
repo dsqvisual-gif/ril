@@ -20,7 +20,7 @@ import { ru } from "date-fns/locale";
 import type { Task, TaskInput, TaskItem, ToggleResult } from "@/account/api";
 import { useRpc } from "@/account/use-rpc";
 import { enqueue, flush, isOffline, localTask, pendingCount, readDay, writeDay } from "@/account/offline-planner";
-import { formatDayTitle, formatMonthTitle, fromDateKey, getMonthGrid, getWeekDays, plannerDayHeading, relativeDayName, shiftDateKey, todayKey } from "@/shared/dates";
+import { formatDayTitle, formatMonthTitle, plannerNavLabel, fromDateKey, getMonthGrid, getWeekDays, plannerDayHeading, relativeDayName, shiftDateKey, todayKey } from "@/shared/dates";
 import { describeUnlocked } from "@/shared/achievements";
 import { TaskRow } from "@/components/planner/TaskRow";
 import { TaskEditor } from "@/components/planner/TaskEditor";
@@ -321,7 +321,8 @@ export default function PlannerScreen() {
 
   const closeNotice = useCallback(() => setNotice(null), []);
   const named = relativeDayName(date);
-  const isToday = date === todayKey();
+  const showsToday =
+    mode === "day" ? date === todayKey() : mode === "week" ? getWeekDays(date).includes(todayKey()) : date.slice(0, 7) === todayKey().slice(0, 7);
 
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: c.bg }]} edges={["top"]}>
@@ -339,14 +340,23 @@ export default function PlannerScreen() {
             />
           }
         >
-          <View style={[styles.nav, { backgroundColor: c.surface, borderColor: c.border }]}>
-            <NavButton icon="chevron-back" a11y="Назад" onPress={() => setDate((d) => step(d, mode, -1))} />
-            <Pressable onPress={() => setDate(todayKey())} style={styles.todayBtn}>
-              <Text style={[styles.todayText, { color: c.accent }]}>{isToday ? "Сегодня" : "К сегодня"}</Text>
-            </Pressable>
-            <NavButton icon="chevron-forward" a11y="Вперёд" onPress={() => setDate((d) => step(d, mode, 1))} />
-            <View style={[styles.navSep, { backgroundColor: c.border }]} />
-            <NavButton icon={searching ? "close" : "search"} a11y="Поиск" onPress={() => { setSearching((v) => !v); setQuery(""); setHits(null); }} />
+          <View style={styles.navRow}>
+            <View style={[styles.nav, { backgroundColor: c.surface, borderColor: c.border }]}>
+              <NavButton icon="chevron-back" a11y="Назад" onPress={() => setDate((d) => step(d, mode, -1))} />
+              <Text style={[styles.todayText, { color: c.ink }]} numberOfLines={1}>
+                {mode === "day" ? plannerNavLabel(date) : mode === "week" ? weekTitle(date) : formatMonthTitle(date)}
+              </Text>
+              <NavButton icon="chevron-forward" a11y="Вперёд" onPress={() => setDate((d) => step(d, mode, 1))} />
+              <View style={[styles.navSep, { backgroundColor: c.border }]} />
+              <NavButton icon={searching ? "close" : "search"} a11y="Поиск" onPress={() => { setSearching((v) => !v); setQuery(""); setHits(null); }} />
+            </View>
+            {/* Away from today: one tap back, instead of paging day by day. */}
+            {!showsToday ? (
+              <Pressable onPress={() => setDate(todayKey())} style={[styles.backToday, { backgroundColor: c.accent }]} accessibilityLabel="Вернуться к сегодня">
+                <Icon name="return-up-back" color={c.onAccent} size={16} />
+                <Text style={{ color: c.onAccent, fontWeight: "800", fontSize: 14 }}>Сегодня</Text>
+              </Pressable>
+            ) : null}
           </View>
 
           {searching ? (
@@ -558,8 +568,9 @@ const styles = StyleSheet.create({
   search: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 12 },
   searchInput: { flex: 1, minWidth: 0, fontSize: 16, paddingVertical: 12 },
   hit: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: radius.md, padding: 12 },
-  todayBtn: { paddingHorizontal: 18, paddingVertical: 8 },
-  todayText: { fontSize: 15, fontWeight: "700" },
+  navRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, flexWrap: "wrap" },
+  todayText: { fontSize: 15, fontWeight: "700", minWidth: 84, textAlign: "center", textTransform: "capitalize" },
+  backToday: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 14, height: 40, borderRadius: radius.pill },
   header: { gap: 4 },
   title: { fontSize: 32, fontWeight: "800", letterSpacing: -1 },
   dateLine: { fontSize: 15, textTransform: "capitalize" },

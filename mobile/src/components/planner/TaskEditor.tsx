@@ -5,6 +5,7 @@ import type { FriendOption, TaskInput } from "@/account/api";
 import { useRpc } from "@/account/use-rpc";
 import { AccountAvatar } from "@/components/AccountAvatar";
 import { Button, DateField, Icon, type IconName } from "@/components/ui";
+import { nextFullHour, TimePicker } from "./TimePicker";
 import { errorText } from "@/components/dialogs";
 import { radius, usePalette } from "@/theme/theme";
 
@@ -106,11 +107,6 @@ export function TaskEditor({ initial, withDate, submitLabel, onSubmit, onCancel 
     }
   }
 
-  function onTime(raw: string) {
-    const digits = raw.replace(/\D/g, "").slice(0, 4);
-    setTime(digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits);
-  }
-
   return (
     <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
       <Text style={[styles.label, { color: c.inkSecondary }]}>Что сделать</Text>
@@ -135,26 +131,15 @@ export function TaskEditor({ initial, withDate, submitLabel, onSubmit, onCancel 
       <View style={styles.row}>
         <Flag on={important} onPress={() => setImportant((v) => !v)} dot="#f0b429" label="Важно" onBg="#ffe08a" onInk="#7a4b00" />
         <Flag on={urgent} onPress={() => setUrgent((v) => !v)} dot="#ff3b30" label="Срочно" onBg="#ff3b30" onInk="#ffffff" />
-        <Flag on={withTime} onPress={() => setWithTime((v) => !v)} icon="time-outline" label={withTime && time ? time : "Время"} onBg={c.accentSoft} onInk={c.accent} />
+        <Flag
+          on={withTime}
+          onPress={() => {
+            // A new time starts at the next full hour, minutes at :00.
+            if (!withTime && !time) setTime(nextFullHour());
+            setWithTime((v) => !v);
+          }} icon="time-outline" label={withTime && time ? time : "Время"} onBg={c.accentSoft} onInk={c.accent} />
       </View>
-      {withTime ? (
-        <View style={styles.row}>
-          <TextInput
-            value={time}
-            onChangeText={onTime}
-            placeholder="09:30"
-            keyboardType="number-pad"
-            placeholderTextColor={c.inkTertiary}
-            maxLength={5}
-            style={[styles.input, styles.time, { color: c.ink, borderColor: timeOk ? c.border : c.danger, backgroundColor: c.surfaceMuted }]}
-          />
-          {["09:00", "12:00", "15:00", "19:00"].map((t) => (
-            <Pressable key={t} onPress={() => setTime(t)} style={[styles.quick, { backgroundColor: time === t ? c.accent : c.surfaceMuted }]}>
-              <Text style={{ color: time === t ? c.onAccent : c.ink, fontWeight: "700", fontSize: 13 }}>{t}</Text>
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
+      {withTime ? <TimePicker value={time} onChange={setTime} /> : null}
 
       <Text style={[styles.label, { color: c.inkSecondary }]}>Добавить к делу</Text>
       <View style={styles.row}>

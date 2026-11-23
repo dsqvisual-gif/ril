@@ -192,6 +192,10 @@ export function PlannerApp({ initialTasks, initialDate, friends }: Props) {
     }
   }
 
+  // Away from today (another day, week or month): a clear way back.
+  const showsToday =
+    mode === "day" ? date === todayKey() : mode === "week" ? getWeekDays(date).includes(todayKey()) : date.slice(0, 7) === todayKey().slice(0, 7);
+
   function goToday() {
     setDate(todayKey());
     setMode("day");
@@ -491,6 +495,11 @@ export function PlannerApp({ initialTasks, initialDate, friends }: Props) {
               ›
             </button>
           </div>
+          {!showsToday ? (
+            <button type="button" className={styles.backToday} onClick={goToday}>
+              Сегодня
+            </button>
+          ) : null}
         </div>
       </div>
 

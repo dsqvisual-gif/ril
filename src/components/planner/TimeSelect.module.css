@@ -1,0 +1,45 @@
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.select {
+  width: 4.6rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.colon {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: 0.4rem;
+}
+
+.quick button {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.quick button.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}

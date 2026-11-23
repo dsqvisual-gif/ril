@@ -7,6 +7,7 @@ import type { FriendOption } from "@/lib/actions/friends";
 import { TASK_NOTE_MAX, TASK_TITLE_MAX } from "@/lib/validation";
 import { ChecklistEditor } from "./planner/ChecklistEditor";
 import { FriendPicker, friendLabel } from "./planner/FriendPicker";
+import { nextFullHour, TimeSelect } from "./planner/TimeSelect";
 import { errorText } from "@/lib/action-result";
 
 type Props = {
@@ -167,7 +168,11 @@ export function TaskEditor({
         <input
           type="checkbox"
           checked={withTime}
-          onChange={(e) => setWithTime(e.target.checked)}
+          onChange={(e) => {
+            setWithTime(e.target.checked);
+            // A new time starts at the next full hour, minutes at :00.
+            if (e.target.checked && !time) setTime(nextFullHour());
+          }}
         />
         Указать время
       </label>
@@ -175,12 +180,7 @@ export function TaskEditor({
       {withTime ? (
         <div className="field">
           <label htmlFor={`${id}-time`}>Время</label>
-          <input
-            id={`${id}-time`}
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-          />
+          <TimeSelect id={`${id}-time`} value={time} onChange={setTime} />
         </div>
       ) : null}
 
