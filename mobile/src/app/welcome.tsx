@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   top: { position: "absolute", left: 20, right: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between", zIndex: 2 },
   topText: { fontSize: 13, color: "#ffffffa0" },
   headline: { position: "absolute", left: 20, right: 20 },
-  big: { fontFamily: FONT.head, color: "#ffffffe6", letterSpacing: -1.2 },
+  big: { fontFamily: FONT.headSemi, color: "#ffffffe6", letterSpacing: -1.2 },
   bottom: { flex: 1, justifyContent: "flex-end", paddingHorizontal: 20, gap: 12 },
   btn: { minHeight: 56, borderRadius: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
   light: { backgroundColor: "#f7f7f7" },
