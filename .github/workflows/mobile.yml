@@ -1,7 +1,8 @@
 # Приложение: веб-версия (danil.expo.app) и сборка Android (APK) через EAS.
 #
 # - Веб-версия выкладывается сама при пуше в main, если менялось что-то в mobile/.
-# - APK собирается по тегу android-* (например android-5) или вручную: Actions → Mobile → Run workflow.
+# - APK собирается по тегу android-* или вручную: Actions → Mobile → Run workflow.
+# - AAB для Google Play (профиль production) — только вручную, галочка «Собрать AAB».
 #
 # Нужен секрет репозитория EXPO_TOKEN (робот uspeyka-github, роль Developer, аккаунт goguapps-team).
 
@@ -19,7 +20,11 @@ on:
         type: boolean
         default: true
       android:
-        description: "Собрать APK (профиль preview)"
+        description: "Собрать APK для телефонов (профиль preview)"
+        type: boolean
+        default: false
+      store:
+        description: "Собрать AAB для Google Play (профиль production)"
         type: boolean
         default: false
 
@@ -90,3 +95,20 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Сборка APK в EAS (ссылка на сборку будет в логе)
         run: npx eas build -p android --profile preview --non-interactive --no-wait
+
+  store:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.store
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Сборка AAB для Google Play в EAS (ссылка на сборку будет в логе)
+        run: npx eas build -p android --profile production --non-interactive --no-wait
