@@ -62,7 +62,7 @@ jobs:
       - name: Экспорт веб-версии
         run: rm -rf dist && npx expo export -p web
       - name: Выкладка на danil.expo.app
-        run: npx eas-cli@latest deploy --prod --non-interactive
+        run: npx eas-cli@27.11.0 deploy --prod --non-interactive
       - name: Проверка, что выложилась новая версия
         run: |
           want=$(grep -o '_layout-[A-Za-z0-9_-]*\.js' dist/index.html | head -1)
@@ -72,7 +72,7 @@ jobs:
             sleep 20
           done
           echo "::warning::На danil.expo.app пока старая версия. Повторяю выкладку."
-          npx eas-cli@latest deploy --prod --non-interactive
+          npx eas-cli@27.11.0 deploy --prod --non-interactive
 
   android:
     needs: check
@@ -89,4 +89,4 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Сборка APK в EAS (ссылка на сборку будет в логе)
-        run: npx eas-cli@latest build -p android --profile preview --non-interactive --no-wait
+        run: npx eas-cli@27.11.0 build -p android --profile preview --non-interactive --no-wait
