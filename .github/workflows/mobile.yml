@@ -66,9 +66,15 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Экспорт веб-версии
         run: rm -rf dist && npx expo export -p web
+      # From main: the real danil.expo.app. From another branch: a separate preview link (in the log).
       - name: Выкладка на danil.expo.app
+        if: github.ref == 'refs/heads/main'
         run: npx eas deploy --prod --non-interactive
+      - name: Предпросмотр по отдельной ссылке (ветка не main)
+        if: github.ref != 'refs/heads/main'
+        run: npx eas deploy --non-interactive
       - name: Проверка, что выложилась новая версия
+        if: github.ref == 'refs/heads/main'
         run: |
           want=$(grep -o '_layout-[A-Za-z0-9_-]*\.js' dist/index.html | head -1)
           echo "Ожидаем: $want"

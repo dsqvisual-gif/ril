@@ -30,7 +30,8 @@ import { UndoToast } from "@/components/UndoToast";
 import { notifyChanged } from "@/notify/notify";
 import { NotifyPrompt } from "@/notify/NotifyPrompt";
 import { radius, usePalette } from "@/theme/theme";
-import { Mascot } from "@/components/Mascot";
+import { LogoMark } from "@/components/Logo";
+import { FONT } from "@/theme/fonts";
 
 type Notice = { key: number; text: string; undo?: () => void };
 type Mode = "day" | "week" | "month";
@@ -443,7 +444,7 @@ export default function PlannerScreen() {
 
           {tasks && tasks.length === 0 && !adding ? (
             <View style={{ alignItems: "center", paddingVertical: 6 }}>
-              <Mascot width={96} />
+              <LogoMark size={52} color={c.accent} />
             </View>
           ) : null}
 
@@ -572,7 +573,7 @@ const styles = StyleSheet.create({
   todayText: { fontSize: 15, fontWeight: "700", minWidth: 84, textAlign: "center", textTransform: "capitalize" },
   backToday: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 14, height: 40, borderRadius: radius.pill },
   header: { gap: 4 },
-  title: { fontSize: 32, fontWeight: "800", letterSpacing: -1 },
+  title: { fontFamily: FONT.head, fontSize: 26, letterSpacing: -0.8 },
   dateLine: { fontSize: 15, textTransform: "capitalize" },
   summary: { fontSize: 15 },
   error: { padding: 14, borderRadius: radius.md, gap: 6 },

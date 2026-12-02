@@ -10,7 +10,8 @@ import { Button, DateField, Icon, Segmented, SectionLabel, Tag } from "@/compone
 import { formatAmount, GOAL_KINDS, goalProgress, guessTarget, type GoalKind } from "@/shared/goal-progress";
 import { fromDateKey, todayKey } from "@/shared/dates";
 import { radius, usePalette } from "@/theme/theme";
-import { Mascot } from "@/components/Mascot";
+import { LogoMark } from "@/components/Logo";
+import { FONT } from "@/theme/fonts";
 
 type Entry = { id: string; text: string; amount: number | null; progress: number | null; createdAt: string };
 type Step = { id: string; title: string; done: boolean };
@@ -115,7 +116,7 @@ export default function GoalsScreen() {
 
         {goals && goals.length === 0 ? (
           <View style={styles.empty}>
-            <Mascot width={100} bubble />
+            <LogoMark size={56} color={c.accent} />
             <Text style={[styles.emptyTitle, { color: c.ink }]}>Пока ни одной цели</Text>
             <Text style={[styles.emptyText, { color: c.inkSecondary }]}>
               Начни с чего-то конкретного: «Прочитать 5 книг», «Пробежать 10 км», «Выучить 300 слов».
@@ -556,7 +557,7 @@ function GoalCard(props: {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { padding: 16, paddingBottom: 120, gap: 14 },
-  title: { fontSize: 32, fontWeight: "800", letterSpacing: -1, marginTop: 6 },
+  title: { fontFamily: FONT.head, fontSize: 26, letterSpacing: -0.8, marginTop: 6 },
   lead: { fontSize: 15, lineHeight: 21 },
   error: { fontWeight: "600", fontSize: 14 },
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 12 },

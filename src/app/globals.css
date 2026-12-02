@@ -255,7 +255,7 @@ body {
 /* Page titles in the budget app's display face; everything else stays in Onest. */
 h1 {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 

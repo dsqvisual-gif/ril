@@ -18,6 +18,7 @@ import { useRpc } from "@/account/use-rpc";
 import { AccountAvatar } from "@/components/AccountAvatar";
 import { Icon, IconBadge } from "@/components/ui";
 import { radius, usePalette } from "@/theme/theme";
+import { FONT } from "@/theme/fonts";
 
 type ActionState = { error?: string };
 
@@ -232,7 +233,7 @@ function Empty({ text }: { text: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { padding: 16, paddingBottom: 120, gap: 16 },
-  title: { fontSize: 32, fontWeight: "800", letterSpacing: -1, marginTop: 6 },
+  title: { fontFamily: FONT.head, fontSize: 26, letterSpacing: -0.8, marginTop: 6 },
   lead: { fontSize: 15, lineHeight: 21, marginTop: -8 },
   qrBtn: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12 },
   search: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },

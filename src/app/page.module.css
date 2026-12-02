@@ -54,9 +54,9 @@
 
 .headline {
   font-family: var(--font-head);
-  font-weight: 700;
-  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
-  line-height: 1.08;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 2.9vw, 2.6rem);
+  line-height: 1.12;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -406,8 +406,8 @@
     display: flex;
     flex-direction: column;
     font-family: var(--font-head);
-    font-weight: 700;
-    font-size: clamp(30px, 9vw, 44px);
+    font-weight: 600;
+    font-size: clamp(28px, 8.4vw, 40px);
     line-height: 1.05;
     letter-spacing: -0.035em;
     color: #ffffffe6;

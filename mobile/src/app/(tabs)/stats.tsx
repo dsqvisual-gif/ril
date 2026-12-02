@@ -12,6 +12,7 @@ import { Button, DateField, Segmented } from "@/components/ui";
 import { buildStats, formatDuration, startOfLocalDay, type BabyEvent, type Child, type DayStat, type Growth } from "@/shared/baby";
 import { fromDateKey, todayKey } from "@/shared/dates";
 import { radius, usePalette } from "@/theme/theme";
+import { FONT } from "@/theme/fonts";
 
 const DAY = 86_400_000;
 
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
   links: { gap: 8 },
   link: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 46, borderRadius: radius.md },
   headline: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  h1: { fontSize: 28, fontWeight: "800", letterSpacing: -0.8 },
+  h1: { fontFamily: FONT.head, fontSize: 23, letterSpacing: -0.6 },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tile: { width: "48%", flexGrow: 1, borderWidth: 1, borderRadius: radius.md, padding: 12, gap: 2 },
   chart: { borderWidth: 1, borderRadius: radius.lg, padding: 14, gap: 12 },

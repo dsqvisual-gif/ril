@@ -25,7 +25,8 @@ import {
 } from "@/shared/baby";
 import { shiftDateKey, toDateKey, todayKey } from "@/shared/dates";
 import { radius, usePalette } from "@/theme/theme";
-import { Mascot } from "@/components/Mascot";
+import { LogoMark } from "@/components/Logo";
+import { FONT } from "@/theme/fonts";
 
 const DAY = 86_400_000;
 const startOfDay = (t: number) => {
@@ -172,7 +173,7 @@ function ChildForm({
     <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
       {first ? (
         <View style={{ alignItems: "center", gap: 6 }}>
-          <Mascot width={95} />
+          <LogoMark size={52} color={c.accent} />
           <Text style={[styles.h1, { color: c.ink, textAlign: "center" }]}>Расскажите о малыше</Text>
           <Text style={{ color: c.inkSecondary, textAlign: "center", lineHeight: 20 }}>
             Отмечайте сон, кормления и подгузники в одно касание, ведите прикорм и смотрите статистику. Личный планер — рядом, во вкладке «Планер».
@@ -787,7 +788,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 10 },
   cardTitle: { fontSize: 17, fontWeight: "800" },
-  h1: { fontSize: 28, fontWeight: "800", letterSpacing: -0.6 },
+  h1: { fontFamily: FONT.head, fontSize: 23, letterSpacing: -0.5 },
   label: { fontSize: 13, fontWeight: "700" },
   input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16 },
   time: { width: 84, textAlign: "center", paddingVertical: 8 },

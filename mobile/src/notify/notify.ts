@@ -58,7 +58,7 @@ export async function configureNotifications() {
       name: "Дела и напоминания",
       importance: AndroidImportance.HIGH,
       vibrationPattern: [0, 200, 120, 200],
-      lightColor: "#007aff",
+      lightColor: "#6f37ff",
     });
   }
 }

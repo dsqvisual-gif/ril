@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useStore } from "@/db/store-types";
 import { useSettings } from "@/theme/settings-context";
-import { isThemeId } from "@/theme/themes";
+import { normalizeTheme } from "@/theme/themes";
 import { clearAll } from "@/notify/notify";
 import { saveSetting } from "@/db/settings";
 import { fetchMe, type AccountUser, type Session } from "./api";
@@ -50,8 +50,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       const mom = Boolean(next?.momMode);
       if ((await db.getSetting("mom")) !== String(mom)) await updateSetting("mom", mom);
       // A theme picked on the website (or another phone) comes here too, once.
-      const theme = next?.theme;
-      if (isThemeId(theme) && (await db.getSetting(THEME_SEEN)) !== theme) {
+      const theme = normalizeTheme(next?.theme);
+      if (theme && (await db.getSetting(THEME_SEEN)) !== theme) {
         await db.setSetting(THEME_SEEN, theme);
         await updateSetting("theme", theme);
       }

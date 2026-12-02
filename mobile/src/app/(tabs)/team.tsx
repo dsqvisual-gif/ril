@@ -11,7 +11,8 @@ import { Schedule } from "@/components/team/Schedule";
 import { TaskBoard } from "@/components/team/TaskBoard";
 import { isManager, ROLE, type Member, type Role, type Run, type TeamView } from "@/components/team/types";
 import { radius, usePalette } from "@/theme/theme";
-import { Mascot } from "@/components/Mascot";
+import { LogoMark } from "@/components/Logo";
+import { FONT } from "@/theme/fonts";
 
 type Summary = { id: string; name: string; role: Role; memberCount: number };
 type Invitation = { memberId: string; companyId: string; companyName: string; invitedBy: string | null };
@@ -184,7 +185,7 @@ function CreateTeam({ first, onCreate, onCancel }: { first: boolean; onCreate: (
   const [name, setName] = useState("");
   return (
     <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
-      {first ? <Mascot width={90} style={{ alignSelf: "center" }} /> : null}
+      {first ? <View style={{ alignSelf: "center" }}><LogoMark size={52} color={c.accent} /></View> : null}
       <Text style={[styles.cardTitle, { color: c.ink, textAlign: first ? "center" : "left" }]}>{first ? "Соберите свою команду" : "Новая команда"}</Text>
       <Text style={[styles.muted, { color: c.inkSecondary, textAlign: first ? "center" : "left", lineHeight: 19 }]}>
         Вы станете владельцем: позовёте людей по нику и будете раздавать задачи со сроками.
@@ -379,7 +380,7 @@ function People({ view, onView, run, onGone }: { view: TeamView; onView: (v: Tea
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { padding: 16, paddingBottom: 120, gap: 14 },
-  title: { fontSize: 32, fontWeight: "800", letterSpacing: -1, marginTop: 6 },
+  title: { fontFamily: FONT.head, fontSize: 26, letterSpacing: -0.8, marginTop: 6 },
   lead: { fontSize: 15, lineHeight: 21 },
   error: { fontWeight: "600", fontSize: 14 },
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 12 },

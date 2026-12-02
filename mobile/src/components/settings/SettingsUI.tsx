@@ -3,6 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { radius, usePalette } from "@/theme/theme";
 import { IconBadge, type IconName } from "@/components/ui";
+import { FONT } from "@/theme/fonts";
 
 /** A settings line, like on the website and in phone settings. */
 export function SettingsRow(props: {
@@ -77,6 +78,6 @@ const styles = StyleSheet.create({
   box: { borderRadius: radius.lg, borderWidth: 1, overflow: "hidden" },
   screen: { padding: 16, paddingBottom: 60, gap: 16 },
   back: { fontSize: 16, fontWeight: "700" },
-  title: { fontSize: 30, fontWeight: "800", letterSpacing: -0.8, marginTop: -6 },
+  title: { fontFamily: FONT.head, fontSize: 24, letterSpacing: -0.6, marginTop: -6 },
   lead: { fontSize: 15, lineHeight: 21, marginTop: -8 },
 });

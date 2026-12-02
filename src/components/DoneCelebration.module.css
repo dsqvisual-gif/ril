@@ -31,7 +31,7 @@
   width: 70%;
   height: 16px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(30, 60, 150, 0.28), transparent 70%);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
   animation: shadow 1.1s ease both;
 }
 

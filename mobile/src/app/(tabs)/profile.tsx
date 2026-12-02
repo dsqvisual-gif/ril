@@ -8,7 +8,9 @@ import { useSettings } from "@/theme/settings-context";
 import { useAccount } from "@/account/account-context";
 import { AccountAvatar } from "@/components/AccountAvatar";
 import { radius, usePalette } from "@/theme/theme";
-import { THEMES } from "@/theme/themes";
+import { splitPref } from "@/theme/pref";
+import { PALETTES } from "@/theme/themes";
+import { FONT } from "@/theme/fonts";
 
 
 export default function SettingsHub() {
@@ -65,7 +67,7 @@ export default function SettingsHub() {
             icon="color-palette-outline"
             tone="#7950f2"
             title="Оформление"
-            value={settings.theme === "system" ? "Авто" : THEMES.find((t) => t.id === settings.theme)?.name}
+            value={themeLabel(settings.theme)}
             onPress={() => router.push("/settings/appearance")}
           />
           <SettingsRow
@@ -114,7 +116,7 @@ export default function SettingsHub() {
 
 const styles = StyleSheet.create({
   root: { padding: 16, paddingBottom: 40, gap: 18 },
-  title: { fontSize: 32, fontWeight: "800", letterSpacing: -1, marginTop: 6 },
+  title: { fontFamily: FONT.head, fontSize: 26, letterSpacing: -0.8, marginTop: 6 },
   profile: {
     flexDirection: "row",
     alignItems: "center",
@@ -128,3 +130,9 @@ const styles = StyleSheet.create({
   edit: { fontSize: 14, fontWeight: "700" },
   version: { textAlign: "center", fontSize: 12 },
 });
+
+function themeLabel(pref: Parameters<typeof splitPref>[0]): string {
+  const { palette, mode } = splitPref(pref);
+  const name = PALETTES.find((p) => p.id === palette)?.name ?? "";
+  return mode === "auto" ? name : `${name}, ${mode === "dark" ? "тёмная" : "светлая"}`;
+}

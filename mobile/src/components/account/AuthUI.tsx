@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   ActivityIndicator,
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -12,10 +11,12 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { radius, usePalette } from "@/theme/theme";
+import { usePalette } from "@/theme/theme";
 import { GoogleLogo } from "@/components/GoogleLogo";
+import { LogoMark } from "@/components/Logo";
+import { FONT } from "@/theme/fonts";
 
-/** Frame of the sign-in screens: back link, mascot, title, explanation. */
+/** Frame of the sign-in screens: back link, logo, title, explanation. */
 export function AuthFrame({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) {
   const c = usePalette();
   return (
@@ -25,7 +26,9 @@ export function AuthFrame({ title, lead, children }: { title: string; lead?: str
           <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/welcome"))} hitSlop={8}>
             <Text style={[styles.back, { color: c.accent }]}>‹ Назад</Text>
           </Pressable>
-          <Image source={require("../../../assets/mascot-peek.webp")} style={styles.mascot} resizeMode="contain" />
+          <View style={styles.mascot}>
+            <LogoMark size={44} color={c.accent} />
+          </View>
           <Text style={[styles.title, { color: c.ink }]}>{title}</Text>
           {lead ? <Text style={[styles.lead, { color: c.inkSecondary }]}>{lead}</Text> : null}
           <View style={styles.body}>{children}</View>
@@ -43,7 +46,7 @@ export function PrimaryButton({ title, onPress, busy, disabled }: { title: strin
       disabled={busy || disabled}
       style={[styles.primary, { backgroundColor: c.accent, opacity: busy || disabled ? 0.6 : 1 }]}
     >
-      {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{title}</Text>}
+      {busy ? <ActivityIndicator color={c.onAccent} /> : <Text style={[styles.primaryText, { color: c.onAccent }]}>{title}</Text>}
     </Pressable>
   );
 }
@@ -108,12 +111,12 @@ export function useStep() {
 const styles = StyleSheet.create({
   scroll: { padding: 20, paddingBottom: 40, gap: 10 },
   back: { fontSize: 16, fontWeight: "700" },
-  mascot: { width: 110, height: 86, alignSelf: "center", marginTop: 4 },
-  title: { fontSize: 28, fontWeight: "800", letterSpacing: -0.6, textAlign: "center" },
-  lead: { fontSize: 15, lineHeight: 21, textAlign: "center" },
+  mascot: { alignSelf: "flex-start", marginTop: 8 },
+  title: { fontFamily: FONT.head, fontSize: 26, letterSpacing: -0.6 },
+  lead: { fontSize: 15, lineHeight: 21 },
   body: { gap: 14, marginTop: 10 },
-  primary: { paddingVertical: 15, borderRadius: radius.pill, alignItems: "center" },
-  primaryText: { color: "#fff", fontSize: 16, fontWeight: "800" },
+  primary: { minHeight: 56, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  primaryText: { fontSize: 16, fontWeight: "700" },
   linkWrap: { alignSelf: "center", paddingVertical: 4 },
   link: { fontSize: 15, fontWeight: "700" },
   google: {
@@ -121,8 +124,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
-    paddingVertical: 14,
-    borderRadius: radius.pill,
+    minHeight: 56,
+    borderRadius: 16,
     borderWidth: 1,
   },
   googleText: { fontSize: 16, fontWeight: "700" },

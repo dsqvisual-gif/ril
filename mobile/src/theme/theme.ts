@@ -1,10 +1,11 @@
 import { useColorScheme } from "react-native";
 import { useSettings } from "./settings-context";
-import type { ThemeId } from "./themes";
+import { PALETTES, type PaletteId } from "./themes";
+import { splitPref, type ThemePref } from "./pref";
 
-export { THEMES, isThemeId, type ThemeId } from "./themes";
+export { PALETTES, isThemeId, type ThemeId } from "./themes";
 
-/** The website's colours, as plain values for React Native. */
+/** Theme colours as plain values for React Native (same as the website's CSS variables). */
 export type Palette = {
   bg: string;
   surface: string;
@@ -27,86 +28,100 @@ export type Palette = {
 };
 
 const light: Palette = {
-  bg: "#f1f4fa",
+  bg: "#f7f7f7",
   surface: "#ffffff",
-  surfaceMuted: "#f6f8fc",
-  track: "#e9edf6",
-  fill: "rgba(0,0,0,0.05)",
-  ink: "#1d1d1f",
-  inkSecondary: "#6e6e73",
-  inkTertiary: "#86868b",
-  accent: "#007aff",
-  accentSoft: "rgba(0,122,255,0.12)",
+  surfaceMuted: "#f1f1f2",
+  track: "#ececee",
+  fill: "rgba(19,19,19,0.05)",
+  ink: "#131313",
+  inkSecondary: "#66666b",
+  inkTertiary: "#8a8a8f",
+  accent: "#6f37ff",
+  accentSoft: "rgba(111,55,255,0.12)",
   onAccent: "#ffffff",
-  success: "#34c759",
-  danger: "#ff3b30",
-  tintWarn: "#fff6e5",
-  tintDanger: "#ffe7e4",
+  success: "#12b76a",
+  danger: "#e5484d",
+  tintWarn: "#fff6e0",
+  tintDanger: "#ffe9e8",
   warnInk: "#8a5a12",
-  border: "rgba(0,0,0,0.07)",
-  navy: "#182244",
+  border: "#e6e6e8",
+  navy: "#131313",
 };
 
 const dark: Palette = {
-  bg: "#111318",
-  surface: "#1b1e24",
-  surfaceMuted: "#23272f",
-  track: "#2c313b",
+  bg: "#121212",
+  surface: "#1c1c1c",
+  surfaceMuted: "#262626",
+  track: "#2e2e2e",
   fill: "rgba(255,255,255,0.07)",
-  ink: "#f2f3f5",
-  inkSecondary: "#a8adb8",
-  inkTertiary: "#7d8390",
-  accent: "#4c9dff",
-  accentSoft: "rgba(76,157,255,0.16)",
+  ink: "#f7f7f7",
+  inkSecondary: "#a3a3a8",
+  inkTertiary: "#7c7c82",
+  accent: "#8f63ff",
+  accentSoft: "rgba(143,99,255,0.16)",
   onAccent: "#ffffff",
-  success: "#30d158",
-  danger: "#ff453a",
+  success: "#32d583",
+  danger: "#ff6b5e",
   tintWarn: "#3a2f17",
   tintDanger: "#3d1f1d",
   warnInk: "#ffc96b",
-  border: "rgba(255,255,255,0.09)",
-  navy: "#eef1f8",
+  border: "#2c2c2e",
+  navy: "#f7f7f7",
 };
 
-export const radius = { lg: 18, md: 14, sm: 10, pill: 999 };
+export const radius = { lg: 20, md: 14, sm: 10, pill: 999 };
 
-const tinted = (bg: string, accent: string, accentSoft: string): Palette => ({ ...light, bg, accent, accentSoft });
+/** "#6f37ff" + 0.12 → "rgba(111,55,255,0.12)". */
+export function alpha(hex: string, a: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
 
-const PALETTES: Record<ThemeId, Palette> = {
-  light,
-  dark,
-  pink: tinted("#fff0f6", "#e64980", "rgba(230,73,128,0.12)"),
-  lavender: tinted("#f3f0ff", "#7950f2", "rgba(121,80,242,0.12)"),
-  mint: tinted("#ebfbf5", "#0ca678", "rgba(12,166,120,0.12)"),
-  peach: tinted("#fff4e6", "#f76707", "rgba(247,103,7,0.12)"),
-  ocean: tinted("#e7f5ff", "#1971c2", "rgba(25,113,194,0.12)"),
-  midnight: {
-    ...dark,
-    bg: "#0b1530",
-    surface: "#14204a",
-    surfaceMuted: "#1a2959",
-    track: "#24336a",
-    accent: "#74c0fc",
-    accentSoft: "rgba(116,192,252,0.16)",
-    onAccent: "#0b1530",
-  },
-};
+const cache = new Map<string, Palette>();
 
-export const DARK_THEMES: ThemeId[] = ["dark", "midnight"];
+/** Colours of one palette, light or dark. */
+export function paletteColors(id: PaletteId, isDark: boolean): Palette {
+  const key = `${id}-${isDark}`;
+  let p = cache.get(key);
+  if (!p) {
+    const def = PALETTES.find((x) => x.id === id) ?? PALETTES[0];
+    p = isDark
+      ? {
+          ...dark,
+          bg: def.dark.bg,
+          surface: def.dark.surface,
+          surfaceMuted: def.dark.muted,
+          track: def.dark.track,
+          accent: def.dark.accent,
+          accentSoft: alpha(def.dark.accent, 0.16),
+          onAccent: def.dark.onAccent,
+        }
+      : { ...light, accent: def.light.accent, accentSoft: alpha(def.light.accent, 0.12), onAccent: def.light.onAccent };
+    cache.set(key, p);
+  }
+  return p;
+}
 
-/** Colours for the chosen theme: the phone's own setting unless the person picked one. */
+/** The chosen palette and whether it is dark now ("auto" follows the phone). */
+export function resolveTheme(pref: ThemePref, system: string | null | undefined): { palette: PaletteId; dark: boolean } {
+  const { palette, mode } = splitPref(pref);
+  return { palette, dark: mode === "auto" ? system === "dark" : mode === "dark" };
+}
+
+/** Colours for the chosen theme. */
 export function usePalette(): Palette {
   const system = useColorScheme();
   const { settings } = useSettings();
-  const base = settings.theme === "system" ? (system === "dark" ? dark : light) : (PALETTES[settings.theme] ?? light);
+  const { palette, dark: isDark } = resolveTheme(settings.theme, system);
+  const base = paletteColors(palette, isDark);
   if (!settings.mom) return base;
-  return base === dark || base === PALETTES.midnight ? momDark(base) : MOM;
+  return isDark ? momDark(base) : MOM;
 }
 
 /** Mom mode, as on the website: warm and soft over any light theme. */
 const MOM: Palette = {
   ...light,
-  bg: "#fff6f1",
+  bg: "#fff8f3",
   surfaceMuted: "#fff3ee",
   track: "#f6e6e0",
   accent: "#e8637a",
@@ -128,6 +143,5 @@ function momDark(base: Palette): Palette {
 export function useIsDark(): boolean {
   const system = useColorScheme();
   const { settings } = useSettings();
-  if (settings.theme === "system") return system === "dark";
-  return settings.theme === "dark" || settings.theme === "midnight";
+  return resolveTheme(settings.theme, system).dark;
 }

@@ -1,128 +1,144 @@
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import Animated, { Easing, FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
+import { StatusBar } from "expo-status-bar";
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { useAccount } from "@/account/account-context";
 import { needsWebsite, viaWebsite } from "@/account/finish";
+import { readLastAuth, rememberAuth, type LastAuth } from "@/account/last-auth";
 import { ErrorText, useStep } from "@/components/account/AuthUI";
 import { GoogleLogo } from "@/components/GoogleLogo";
-import { Mascot } from "@/components/Mascot";
-import { Icon, type IconName } from "@/components/ui";
-import { radius, usePalette } from "@/theme/theme";
+import { Logo } from "@/components/Logo";
+import { Icon } from "@/components/ui";
+import { useStore } from "@/db/store-types";
+import { FONT } from "@/theme/fonts";
+import { usePalette } from "@/theme/theme";
 
-const FEATURES: { icon: IconName; color: string; title: string; text: string }[] = [
-  { icon: "checkmark-done-circle", color: "#007aff", title: "Дела на каждый день", text: "Списки покупок, заметки, время и дела вместе с друзьями" },
-  { icon: "flag", color: "#0ca678", title: "Цели с прогрессом", text: "Разбейте цель на шаги и отмечайте, что уже сделано" },
-  { icon: "briefcase", color: "#7950f2", title: "Работа в команде", text: "Задачи с исполнителями, сроками и графиком загрузки" },
-  { icon: "heart", color: "#e8637a", title: "Режим мамы", text: "Сон, кормления, прикорм и прививки малыша в одно касание" },
-];
+const SITE = process.env.EXPO_PUBLIC_API_URL ?? "https://www.uspeyka.com";
+const NIGHT = "#121212";
 
-/** Signed out: a lively first screen with what the app does, and the ways to sign in. */
+/** A soft light in the palette's colour behind the headline — calmer than the budget app's. */
+function Glow({ w, h, color }: { w: number; h: number; color: string }) {
+  return (
+    <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Defs>
+        <RadialGradient id="g1" cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor="#ffffff" stopOpacity="0.14" />
+          <Stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </RadialGradient>
+        <RadialGradient id="g2" cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor={color} stopOpacity="0.55" />
+          <Stop offset="0.6" stopColor={color} stopOpacity="0.25" />
+          <Stop offset="1" stopColor={color} stopOpacity="0" />
+        </RadialGradient>
+      </Defs>
+      <Ellipse cx={w * 0.25} cy={h * 0.3} rx={w * 0.55} ry={h * 0.2} fill="url(#g1)" />
+      <Ellipse cx={w * 0.72} cy={h * 0.38} rx={w * 0.8} ry={h * 0.26} fill="url(#g2)" />
+    </Svg>
+  );
+}
+
+/** Signed out: one dark screen — the headline and the ways in; the way used last time is marked. */
 export default function Welcome() {
   const c = usePalette();
+  const store = useStore();
   const { signIn } = useAccount();
   const google = useStep();
-  const [slide, setSlide] = useState(0);
+  const { width, height } = useWindowDimensions();
+  const ins = useSafeAreaInsets();
+  const [last, setLast] = useState<LastAuth | null>(null);
 
   useEffect(() => {
-    const t = setInterval(() => setSlide((s) => (s + 1) % FEATURES.length), 3200);
-    return () => clearInterval(t);
-  }, []);
+    let alive = true;
+    void readLastAuth(store).then((v) => alive && setLast(v));
+    return () => {
+      alive = false;
+    };
+  }, [store]);
 
-  const float = useSharedValue(0);
-  useEffect(() => {
-    float.value = withRepeat(withTiming(1, { duration: 6000, easing: Easing.inOut(Easing.sin) }), -1, true);
-  }, [float]);
-  const blobA = useAnimatedStyle(() => ({ transform: [{ translateX: -20 + float.value * 40 }, { translateY: float.value * 30 }] }));
-  const blobB = useAnimatedStyle(() => ({ transform: [{ translateX: 20 - float.value * 40 }, { translateY: -float.value * 26 }] }));
-
-  const f = FEATURES[slide];
+  // The longest line must fit: Unbounded is wide.
+  const size = Math.min(44, Math.floor((width - 40) / 8.6));
+  const badge = (
+    <View style={[styles.badge, { backgroundColor: c.accent }]} pointerEvents="none">
+      <Text style={[styles.badgeText, { color: c.onAccent }]}>Последний вход</Text>
+    </View>
+  );
 
   return (
-    <View style={[styles.root, { backgroundColor: c.bg }]}>
-      <Animated.View style={[styles.blob, { backgroundColor: `${c.accent}26`, top: -80, left: -70 }, blobA]} />
-      <Animated.View style={[styles.blob, { backgroundColor: "#ffd8a833", width: 300, height: 300, top: 220, right: -140 }, blobB]} />
-      <SafeAreaView style={{ flex: 1 }}>
-        <View style={styles.top}>
-          <Animated.View entering={FadeInDown.duration(600).springify()}>
-            <Mascot width={150} bubble />
-          </Animated.View>
-          <Animated.Text entering={FadeInDown.delay(120).duration(600)} style={[styles.title, { color: c.ink }]}>
-            Uspeyka
-          </Animated.Text>
-          <Animated.Text entering={FadeInDown.delay(200).duration(600)} style={[styles.tagline, { color: c.inkSecondary }]}>
-            Планер, который помогает успевать
-          </Animated.Text>
+    <View style={[styles.root, { backgroundColor: NIGHT }]}>
+      <StatusBar style="light" />
+      <Glow w={width} h={height} color={c.accent} />
+      <View style={[styles.top, { top: ins.top + 14 }]}>
+        <Logo height={22} mark={c.accent} ink="#f7f7f7" />
+        <Text style={styles.topText}>{new Date().getFullYear()}</Text>
+      </View>
+      <View style={[styles.headline, { top: height * 0.24 }]}>
+        {["Планируй,", "успевай,", "живи в своём", "темпе"].map((l) => (
+          <Text key={l} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.big, { fontSize: size, lineHeight: size * 1.1 }]}>
+            {l}
+          </Text>
+        ))}
+      </View>
 
-          <Animated.View entering={FadeIn.delay(350)} style={[styles.feature, { backgroundColor: c.surface, borderColor: c.border }]}>
-            <Animated.View key={slide} entering={FadeIn.duration(350)} exiting={FadeOut.duration(200)} style={styles.featureRow}>
-              <View style={[styles.featureIcon, { backgroundColor: `${f.color}1f` }]}>
-                <Icon name={f.icon} color={f.color} size={24} />
-              </View>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[styles.featureTitle, { color: c.ink }]}>{f.title}</Text>
-                <Text style={[styles.featureText, { color: c.inkSecondary }]}>{f.text}</Text>
-              </View>
-            </Animated.View>
-            <View style={styles.dots}>
-              {FEATURES.map((x, i) => (
-                <Pressable key={x.title} onPress={() => setSlide(i)} hitSlop={8} accessibilityLabel={x.title}>
-                  <View style={[styles.dot, { backgroundColor: i === slide ? c.accent : c.track, width: i === slide ? 18 : 7 }]} />
-                </Pressable>
-              ))}
-            </View>
-          </Animated.View>
-        </View>
-
-        <Animated.View entering={FadeInDown.delay(300).duration(600)} style={styles.bottom}>
+      <View style={[styles.bottom, { paddingBottom: ins.bottom + 18 }]}>
+        <View>
           <Pressable
-            onPress={() => router.push("/account/login")}
-            style={({ pressed }) => [styles.primary, { backgroundColor: c.accent, opacity: pressed ? 0.85 : 1 }]}
-          >
-            <Text style={[styles.primaryText, { color: c.onAccent }]}>Войти</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => (needsWebsite() ? void viaWebsite("register", signIn) : router.push("/account/register"))}
-            style={({ pressed }) => [styles.outline, { borderColor: c.accent, backgroundColor: c.surface, opacity: pressed ? 0.85 : 1 }]}
-          >
-            <Text style={[styles.outlineText, { color: c.accent }]}>Создать аккаунт</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => void google.run(() => viaWebsite("google", signIn))}
+            onPress={() => {
+              rememberAuth(store, "google");
+              void google.run(() => viaWebsite("google", signIn));
+            }}
             disabled={google.busy}
-            style={({ pressed }) => [styles.google, { backgroundColor: c.surface, borderColor: c.border, opacity: google.busy || pressed ? 0.7 : 1 }]}
+            style={({ pressed }) => [styles.btn, styles.light, (pressed || google.busy) && { opacity: 0.85 }]}
           >
             <GoogleLogo size={20} />
-            <Text style={[styles.googleText, { color: c.ink }]}>{google.busy ? "Открываем Google…" : "Продолжить с Google"}</Text>
+            <Text style={[styles.btnText, { color: "#131313" }]}>{google.busy ? "Открываем Google…" : "Продолжить с Google"}</Text>
           </Pressable>
-          <ErrorText text={google.error} />
-          <Text style={[styles.legal, { color: c.inkTertiary }]}>Тот же аккаунт, что на сайте uspeyka.com</Text>
-        </Animated.View>
-      </SafeAreaView>
+          {last === "google" ? badge : null}
+        </View>
+        <View>
+          <Pressable onPress={() => router.push("/account/login")} style={({ pressed }) => [styles.btn, styles.dark, pressed && { opacity: 0.85 }]}>
+            <Icon name="mail-outline" color="#f7f7f7" size={20} />
+            <Text style={[styles.btnText, { color: "#f7f7f7" }]}>Продолжить с почтой</Text>
+          </Pressable>
+          {last === "email" ? badge : null}
+        </View>
+        <Pressable
+          onPress={() => (needsWebsite() ? void viaWebsite("register", signIn) : router.push("/account/register"))}
+          style={styles.link}
+        >
+          <Text style={[styles.btnText, { color: "#f7f7f7", opacity: 0.85 }]}>Создать аккаунт</Text>
+        </Pressable>
+        <ErrorText text={google.error} />
+        <Text style={styles.legal}>
+          Продолжая, вы принимаете{" "}
+          <Text style={styles.legalLink} onPress={() => void Linking.openURL(`${SITE}/terms`)}>
+            Правила использования
+          </Text>{" "}
+          и{" "}
+          <Text style={styles.legalLink} onPress={() => void Linking.openURL(`${SITE}/privacy`)}>
+            Политику конфиденциальности
+          </Text>
+        </Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, overflow: "hidden" },
-  blob: { position: "absolute", width: 320, height: 320, borderRadius: 999 },
-  top: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 22, gap: 10 },
-  title: { fontSize: 38, fontWeight: "800", letterSpacing: -1.2, marginTop: 4 },
-  tagline: { fontSize: 17, textAlign: "center" },
-  feature: { alignSelf: "stretch", borderWidth: 1, borderRadius: radius.lg, padding: 14, gap: 12, marginTop: 14, minHeight: 104 },
-  featureRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  featureIcon: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center" },
-  featureTitle: { fontSize: 16, fontWeight: "800" },
-  featureText: { fontSize: 14, lineHeight: 19 },
-  dots: { flexDirection: "row", gap: 6, justifyContent: "center" },
-  dot: { height: 7, borderRadius: 4 },
-  bottom: { paddingHorizontal: 20, paddingBottom: 14, gap: 10 },
-  primary: { paddingVertical: 16, borderRadius: radius.pill, alignItems: "center" },
-  primaryText: { fontSize: 17, fontWeight: "800" },
-  outline: { paddingVertical: 14, borderRadius: radius.pill, alignItems: "center", borderWidth: 1.5 },
-  outlineText: { fontSize: 16, fontWeight: "800" },
-  google: { flexDirection: "row", gap: 10, alignItems: "center", justifyContent: "center", paddingVertical: 14, borderRadius: radius.pill, borderWidth: 1 },
-  googleText: { fontSize: 16, fontWeight: "700" },
-  legal: { fontSize: 12, textAlign: "center", marginTop: 2 },
+  top: { position: "absolute", left: 20, right: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between", zIndex: 2 },
+  topText: { fontSize: 13, color: "#ffffffa0" },
+  headline: { position: "absolute", left: 20, right: 20 },
+  big: { fontFamily: FONT.head, color: "#ffffffe6", letterSpacing: -1.2 },
+  bottom: { flex: 1, justifyContent: "flex-end", paddingHorizontal: 20, gap: 12 },
+  btn: { minHeight: 56, borderRadius: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
+  light: { backgroundColor: "#f7f7f7" },
+  dark: { backgroundColor: "#1e1e1e", borderWidth: 1, borderColor: "#2e2e2e" },
+  btnText: { fontSize: 16, fontWeight: "600" },
+  link: { minHeight: 44, alignItems: "center", justifyContent: "center" },
+  badge: { position: "absolute", right: 12, top: -11, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 9 },
+  badgeText: { fontSize: 11, fontWeight: "700" },
+  legal: { textAlign: "center", fontSize: 12.5, lineHeight: 18, color: "#7a7a7a" },
+  legalLink: { color: "#b5b5b5", textDecorationLine: "underline" },
 });

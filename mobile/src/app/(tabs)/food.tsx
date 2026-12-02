@@ -23,6 +23,7 @@ import {
 } from "@/shared/baby";
 import { fromDateKey, todayKey } from "@/shared/dates";
 import { radius, usePalette } from "@/theme/theme";
+import { FONT } from "@/theme/fonts";
 
 /** Complementary foods, as on the website: one new product every few days, tries and reactions. */
 export default function FoodScreen() {
@@ -349,7 +350,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { padding: 16, paddingBottom: 120, gap: 14 },
   headline: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  h1: { fontSize: 30, fontWeight: "800", letterSpacing: -0.8 },
+  h1: { fontFamily: FONT.head, fontSize: 24, letterSpacing: -0.6 },
   banner: { borderRadius: radius.lg, padding: 14, gap: 8 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 },

@@ -1,7 +1,7 @@
 import type { Store } from "./store-types";
-import { isThemeId, type ThemeId } from "@/theme/themes";
+import { DEFAULT_PREF, parsePref, type ThemePref } from "@/theme/pref";
 
-export type ThemePref = "system" | ThemeId;
+export type { ThemePref };
 
 export type Settings = {
   name: string;
@@ -12,14 +12,14 @@ export type Settings = {
   mom: boolean;
 };
 
-export const DEFAULT_SETTINGS: Settings = { name: "", theme: "system", onboarded: false, mom: false };
+export const DEFAULT_SETTINGS: Settings = { name: "", theme: DEFAULT_PREF, onboarded: false, mom: false };
 
 export async function loadSettings(store: Store): Promise<Settings> {
   const map = new Map(Object.entries(await store.allSettings()));
   const theme = map.get("theme");
   return {
     name: map.get("name") ?? DEFAULT_SETTINGS.name,
-    theme: isThemeId(theme) ? theme : "system",
+    theme: parsePref(theme),
     onboarded: map.get("onboarded") === "true",
     mom: map.get("mom") === "true",
   };

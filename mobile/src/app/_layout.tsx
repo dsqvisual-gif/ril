@@ -10,6 +10,9 @@ import { SettingsProvider } from "@/theme/settings-context";
 import { AccountProvider, useAccount } from "@/account/account-context";
 import { installErrorReporting, reportAppError } from "@/account/report";
 import { Launch } from "@/components/Launch";
+import { useFonts } from "expo-font";
+import { Onest_400Regular, Onest_500Medium, Onest_600SemiBold, Onest_700Bold } from "@expo-google-fonts/onest";
+import { Unbounded_600SemiBold, Unbounded_700Bold } from "@expo-google-fonts/unbounded";
 
 let reporting = false;
 
@@ -19,13 +22,13 @@ export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Pro
     reportAppError(error, "error boundary");
   }, [error]);
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 12, backgroundColor: "#f1f4fa" }}>
-      <Text style={{ fontSize: 22, fontWeight: "800", color: "#1d1d1f" }}>Что-то пошло не так</Text>
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 12, backgroundColor: "#f7f7f7" }}>
+      <Text style={{ fontSize: 22, fontWeight: "800", color: "#131313" }}>Что-то пошло не так</Text>
       <Text style={{ fontSize: 15, color: "#6e6e73", textAlign: "center" }}>
         Мы уже получили отчёт об ошибке и починим её. Попробуйте ещё раз.
       </Text>
       <Text style={{ fontSize: 12, color: "#86868b", textAlign: "center" }}>{error.message}</Text>
-      <Pressable onPress={() => void retry()} style={{ backgroundColor: "#007aff", paddingHorizontal: 22, paddingVertical: 13, borderRadius: 999 }}>
+      <Pressable onPress={() => void retry()} style={{ backgroundColor: "#6f37ff", paddingHorizontal: 22, paddingVertical: 13, borderRadius: 14 }}>
         <Text style={{ color: "#fff", fontWeight: "800" }}>Попробовать снова</Text>
       </Pressable>
     </View>
@@ -34,6 +37,8 @@ export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Pro
 
 export default function RootLayout() {
   const c = usePalette();
+  // The budget app's faces: Onest for text, Unbounded for big titles. Until loaded, the system font.
+  useFonts({ Onest_400Regular, Onest_500Medium, Onest_600SemiBold, Onest_700Bold, Unbounded_600SemiBold, Unbounded_700Bold });
   useEffect(() => {
     if (reporting) return;
     reporting = true;
@@ -42,7 +47,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.bg }}>
       <SafeAreaProvider>
-        <Suspense fallback={<Launch bg={c.bg} ink={c.ink} />}>
+        <Suspense fallback={<Launch bg={c.bg} ink={c.ink} accent={c.accent} />}>
           {/* The phone keeps a copy of the planner, so it also works without internet. */}
           <StoreProvider>
             <SettingsProvider>
@@ -67,7 +72,7 @@ function ThemedStack() {
   const dark = useIsDark();
   const { user, ready } = useAccount();
 
-  if (!ready) return <Launch bg={c.bg} ink={c.ink} />;
+  if (!ready) return <Launch bg={c.bg} ink={c.ink} accent={c.accent} />;
 
   const signedIn = Boolean(user);
   return (
