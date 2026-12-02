@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Brand } from "@/components/Brand";
 import { EmailCodeFlow } from "@/components/EmailCodeFlow";
-import { MascotIdle } from "@/components/MascotIdle";
 import { loginWithCode, requestLoginCode } from "@/lib/actions/email-auth";
 import styles from "../../auth.module.css";
 
@@ -16,7 +15,6 @@ export default function LoginCodePage() {
         <Brand href="/" />
       </header>
       <main className={styles.wrap}>
-        <MascotIdle className={styles.mascot} />
         <EmailCodeFlow
           purpose="login"
           title="Вход по коду"

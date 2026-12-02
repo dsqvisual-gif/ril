@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/lib/session";
 import { toResult, UserError, type ActionResult } from "@/lib/action-result";
-import { isThemeId } from "@/lib/themes";
+import { normalizeTheme } from "@/lib/themes";
 import { normalizeUsername, usernameError, usernameKey } from "@/lib/username";
 import { usernameTakenError } from "@/lib/username-check";
 import { deleteAccount } from "@/lib/account-deletion";
@@ -28,10 +28,12 @@ export async function profile(): Promise<ActionResult<MobileUser & { digestEnabl
   });
 }
 
-export async function setTheme(theme: string): Promise<ActionResult<MobileUser>> {
+export async function setTheme(value: string): Promise<ActionResult<MobileUser>> {
   return toResult(async () => {
     const userId = await requireUserId();
-    if (!isThemeId(theme)) throw new UserError("Неизвестная тема");
+    // Older app builds still send the old names ("light", "pink"…): they map to the new palettes.
+    const theme = normalizeTheme(value);
+    if (!theme) throw new UserError("Неизвестная тема");
     await prisma.user.update({ where: { id: userId }, data: { theme } });
     return me(userId);
   });

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
+import { AuthChoices } from "@/components/landing/AuthChoices";
 import { redirect } from "next/navigation";
 import { addDays, startOfWeek, isSameDay } from "date-fns";
-import { auth } from "@/lib/auth";
+import { auth, socialProviders } from "@/lib/auth";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -72,79 +72,61 @@ export default async function HomePage() {
     const date = addDays(weekStart, i);
     return { label, day: date.getDate(), isToday: isSameDay(date, today) };
   });
+  const legal = (
+    <p className={styles.legal}>
+      Продолжая, вы принимаете <Link href="/terms">Правила использования</Link> и{" "}
+      <Link href="/privacy">Политику конфиденциальности</Link>
+    </p>
+  );
 
   return (
     <div className={styles.page}>
-      <div className={styles.blobLeft} aria-hidden />
-      <div className={styles.blobRight} aria-hidden />
+      {/* Phone: one dark screen — the headline and the ways in, as in the budget app. */}
+      <section className={styles.mob}>
+        <div className={styles.glow} aria-hidden>
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className={styles.mtop}>
+          <Brand href="/" />
+          <span>{today.getFullYear()}</span>
+        </div>
+        <h1 className={styles.mbig}>
+          <span>Планируй,</span>
+          <span>успевай,</span>
+          <span>живи в своём темпе</span>
+        </h1>
+        <div className={styles.mcont}>
+          <AuthChoices google={socialProviders.google} tone="night" />
+          {legal}
+        </div>
+      </section>
 
-      <header className={styles.header}>
-        <Brand href="/" />
-        <div className={styles.headerActions}>
-          <Link href="/login" className={styles.btnLight}>
+      <div className={styles.desk}>
+        <header className={styles.header}>
+          <Brand href="/" />
+          <Link href="/login" className={styles.headerLink}>
             Войти
           </Link>
-          <Link href="/register" className={`${styles.btnPrimary} ${styles.hideMobile}`}>
-            Начать бесплатно
-          </Link>
-        </div>
-      </header>
+        </header>
 
-      <main>
         <section className={styles.hero}>
           <div className={styles.copy}>
-            <span className={styles.badge}>
-              <svg viewBox="0 0 24 24" aria-hidden>
-                <path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5L13.5 2Z" />
-              </svg>
-              Планер для продуктивной жизни
-            </span>
-            <h1 className={styles.headline}>
-              Планируй, успевай, живи в&nbsp;своём темпе
-            </h1>
+            <span className={styles.badge}>Планер дел и целей</span>
+            <h1 className={styles.headline}>Планируй, успевай, живи в&nbsp;своём темпе</h1>
             <p className={styles.lead}>
-              Удобный планер, который помогает наводить порядок в делах,
-              достигать целей и сохранять баланс.
+              День, неделя и месяц в одном месте. Цели, общие дела с друзьями и задачи команды.
             </p>
-            <div className={styles.cta}>
-              <Link href="/register" className={`${styles.btnPrimary} ${styles.btnLarge}`}>
-                Начать бесплатно
-                <svg viewBox="0 0 24 24" aria-hidden className={styles.arrow}>
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </Link>
+            <div className={styles.auth}>
+              <AuthChoices google={socialProviders.google} />
+              {legal}
             </div>
           </div>
 
           <div className={styles.visual} aria-hidden>
-            <div className={styles.podium} />
-            <Image
-              src="/mascot.webp"
-              alt=""
-              width={640}
-              height={1028}
-              priority
-              className={styles.mascot}
-              sizes="(max-width: 900px) 60vw, 340px"
-            />
-
-            <span className={`${styles.spark} ${styles.sparkTop}`}>
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className={`${styles.spark} ${styles.sparkLeft}`}>
-              <i />
-              <i />
-            </span>
-
             <div className={`${styles.card} ${styles.cardTasks}`}>
-              <p className={styles.cardTitle}>
-                <svg viewBox="0 0 24 24" className={styles.bolt}>
-                  <path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5L13.5 2Z" />
-                </svg>
-                Мои задачи
-              </p>
+              <p className={styles.cardTitle}>Мои дела</p>
               <ul className={styles.tasks}>
                 <li className={styles.taskDone}>
                   <i />
@@ -153,6 +135,7 @@ export default async function HomePage() {
                 <li>
                   <i />
                   Тренировка
+                  <em>19:00</em>
                 </li>
                 <li>
                   <i />
@@ -162,7 +145,7 @@ export default async function HomePage() {
             </div>
 
             <div className={`${styles.card} ${styles.cardCalendar}`}>
-              <p className={styles.cardTitle}>Сегодня</p>
+              <p className={styles.cardTitle}>Эта неделя</p>
               <div className={styles.week}>
                 {week.map((d) => (
                   <div key={d.label} className={styles.weekDay}>
@@ -174,36 +157,28 @@ export default async function HomePage() {
             </div>
 
             <div className={`${styles.card} ${styles.cardGoal}`}>
-              <p className={styles.cardTitle}>
-                <svg viewBox="0 0 24 24" className={styles.target}>
-                  <circle cx="12" cy="12" r="8.5" />
-                  <circle cx="12" cy="12" r="4.5" />
-                  <circle cx="12" cy="12" r="1" />
-                </svg>
-                Цели
-              </p>
+              <p className={styles.cardTitle}>Цель</p>
               <p className={styles.goalName}>Прочитать 5 книг</p>
               <div className={styles.progress}>
                 <span style={{ width: "60%" }} />
               </div>
-              <span className={styles.goalPct}>60%</span>
+              <span className={styles.goalPct}>3 из 5</span>
             </div>
           </div>
         </section>
+      </div>
 
-        <section id="features" className={styles.features}>
-          {FEATURES.map((f) => (
-            <div key={f.title} className={styles.feature}>
-              <span className={styles.featureIcon}>{f.icon}</span>
-              <div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
+      <section id="features" className={styles.features}>
+        {FEATURES.map((f) => (
+          <div key={f.title} className={styles.feature}>
+            <span className={styles.featureIcon}>{f.icon}</span>
+            <div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
             </div>
-          ))}
-        </section>
-
-      </main>
+          </div>
+        ))}
+      </section>
 
       <footer className={styles.footer}>
         <span>© {today.getFullYear()} Uspeyka</span>

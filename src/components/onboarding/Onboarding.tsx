@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { LogoMark } from "@/components/Brand";
 import { finishOnboarding } from "@/lib/actions/onboarding";
 import styles from "./Onboarding.module.css";
 
@@ -13,21 +13,20 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Привет! Я Успейка",
-    text: "Помогу успевать главное и не забывать мелочи. Покажу всё за минуту — или нажми «Пропустить».",
+    title: "Добро пожаловать в Uspeyka",
+    text: "Здесь удобно успевать главное и не забывать мелочи. Покажем всё за минуту — или нажми «Пропустить».",
     scene: (
       <div className={styles.hello}>
-        <Image src="/mascot.webp" alt="" width={640} height={1028} className={styles.helloMascot} />
+        <LogoMark className={styles.helloMascot} />
       </div>
     ),
   },
   {
     title: "Дела на день, неделю и месяц",
-    text: "Записывай дела, ставь время и отмечай «Важно» или «Срочно». Из-за важных дел я буду выглядывать, чтобы они не потерялись.",
+    text: "Записывай дела, ставь время и отмечай «Важно» или «Срочно», чтобы главное не потерялось.",
     scene: (
       <div className={styles.tasks}>
         <div className={`${styles.task} ${styles.taskImportant}`}>
-          <Image src="/mascot-peek.webp" alt="" width={200} height={156} className={styles.peek} />
           <i />
           <span>Подготовить презентацию</span>
           <b>Важно</b>
@@ -46,7 +45,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Можно просто сказать",
-    text: "Нажми на микрофон и скажи: «завтра в 10 созвон с Мариной, это важно». Я сам разложу дело по дню, времени и позову Марину.",
+    text: "Нажми на микрофон и скажи: «завтра в 10 созвон с Мариной, это важно». Дело само разложится по дню и времени, а Марина получит приглашение.",
     scene: (
       <div className={styles.voice}>
         <span className={styles.mic}>
@@ -61,7 +60,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Цели — большие и маленькие",
-    text: "«Прочитать 12 книг» я посчитаю числом, а «стать спокойнее» — по твоей оценке. Записывай, что уже сделано, и смотри, как растёт прогресс.",
+    text: "«Прочитать 12 книг» считается числом, а «стать спокойнее» — по твоей оценке. Записывай, что уже сделано, и смотри, как растёт прогресс.",
     scene: (
       <div className={styles.goal}>
         <p>Прочитать 12 книг</p>
@@ -86,10 +85,10 @@ const STEPS: Step[] = [
   },
   {
     title: "Всё под себя — в профиле",
-    text: "Нажми на своё имя вверху: там оформление (8 тем, есть тёмная), письма с планом на день и регулярные напоминания — например, о чекапе 4 раза в год.",
+    text: "Нажми на своё имя вверху: там оформление (10 палитр, светлые и тёмные), письма с планом на день и регулярные напоминания — например, о чекапе 4 раза в год.",
     scene: (
       <div className={styles.swatches}>
-        {["#f5f7fb", "#1b1e24", "#ffe3ee", "#e9e3ff", "#dcf5ea", "#ffe8d6"].map((c) => (
+        {["#6f37ff", "#0067f4", "#0ac67c", "#fccc06", "#f65f2a", "#ff2c5f"].map((c) => (
           <span key={c} style={{ background: c }} />
         ))}
       </div>

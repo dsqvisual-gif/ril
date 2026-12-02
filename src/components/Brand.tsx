@@ -1,61 +1,34 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LOGO_VIEWBOX, MARK_PATH, MARK_VIEWBOX, WORD_PATH } from "./brand-paths";
 import styles from "./Brand.module.css";
 
 type Props = {
   href: string;
   className?: string;
-  /** The cloud only, without the lettering: used in the app header. */
+  /** The calendar mark only, without the lettering: used in the app header. */
   mark?: boolean;
 };
 
-export function Brand({ href, className, mark = false }: Props) {
-  if (mark) {
-    return (
-      <Link href={href} className={`${styles.link} ${className ?? ""}`} aria-label="Uspeyka — на главную">
-        <Image
-          src="/mark.svg"
-          alt="Uspeyka"
-          width={770}
-          height={670}
-          priority
-          unoptimized
-          className={`${styles.mark} ${styles.onLight}`}
-        />
-        <Image
-          src="/mark-dark.svg"
-          alt=""
-          aria-hidden
-          width={770}
-          height={670}
-          unoptimized
-          className={`${styles.mark} ${styles.onDark}`}
-        />
-      </Link>
-    );
-  }
+/** The mark in the theme's accent, the lettering in the text colour — works on every theme. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox={MARK_VIEWBOX} className={className} role="img" aria-label="Uspeyka">
+      <path fill="var(--accent)" fillRule="evenodd" d={MARK_PATH} />
+    </svg>
+  );
+}
 
+export function Brand({ href, className, mark = false }: Props) {
   return (
     <Link href={href} className={`${styles.link} ${className ?? ""}`} aria-label="Uspeyka — на главную">
-      <Image
-        src="/logo.svg"
-        alt="Uspeyka"
-        width={2856}
-        height={646}
-        priority
-        unoptimized
-        className={`${styles.logo} ${styles.onLight}`}
-      />
-      {/* Light lettering for the dark themes. */}
-      <Image
-        src="/logo-dark.svg"
-        alt=""
-        aria-hidden
-        width={2856}
-        height={646}
-        unoptimized
-        className={`${styles.logo} ${styles.onDark}`}
-      />
+      {mark ? (
+        <LogoMark className={styles.mark} />
+      ) : (
+        <svg viewBox={LOGO_VIEWBOX} className={styles.logo} role="img" aria-label="Uspeyka">
+          <path fill="var(--accent)" fillRule="evenodd" d={MARK_PATH} />
+          <path fill="var(--ink)" fillRule="evenodd" d={WORD_PATH} />
+        </svg>
+      )}
     </Link>
   );
 }

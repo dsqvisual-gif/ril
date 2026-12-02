@@ -74,7 +74,7 @@
 }
 
 .body a {
-  color: #1757f5;
+  color: var(--accent);
   font-weight: 650;
 }
 
@@ -89,7 +89,7 @@
 }
 
 .footer a:hover {
-  color: #1757f5;
+  color: var(--accent);
 }
 
 @media (max-width: 600px) {

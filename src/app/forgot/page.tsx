@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Brand } from "@/components/Brand";
 import { EmailCodeFlow } from "@/components/EmailCodeFlow";
-import { MascotIdle } from "@/components/MascotIdle";
 import { requestResetCode, resetPassword } from "@/lib/actions/email-auth";
 import styles from "../auth.module.css";
 
@@ -16,7 +15,6 @@ export default function ForgotPage() {
         <Brand href="/" />
       </header>
       <main className={styles.wrap}>
-        <MascotIdle className={styles.mascot} />
         <EmailCodeFlow
           purpose="reset"
           title="Восстановление пароля"

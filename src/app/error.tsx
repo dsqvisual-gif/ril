@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
+import { LogoMark } from "@/components/Brand";
 import Link from "next/link";
 import { reportClientError } from "@/lib/report-error";
 import styles from "./error.module.css";
@@ -16,7 +16,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
 
   return (
     <main className={styles.wrap}>
-      <Image src="/mascot-peek.webp" alt="" width={200} height={156} className={styles.mascot} />
+      <LogoMark className={styles.mascot} />
       <h1>Ой, что-то сломалось</h1>
       <p>
         Мы уже получили отчёт об ошибке и починим её. Попробуйте ещё раз — чаще всего это

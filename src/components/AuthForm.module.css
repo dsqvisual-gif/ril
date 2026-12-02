@@ -80,7 +80,7 @@
 }
 
 .google:hover {
-  background: #f7f9fc;
+  background: var(--surface-muted);
 }
 
 .google:disabled {

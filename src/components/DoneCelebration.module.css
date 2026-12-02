@@ -23,7 +23,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 16px 24px rgba(20, 50, 160, 0.25));
+  filter: drop-shadow(0 16px 24px color-mix(in srgb, var(--accent) 30%, transparent));
 }
 
 .shadow {

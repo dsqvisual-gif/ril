@@ -22,7 +22,7 @@
     "android": {
       "package": "com.uspeyka.app",
       "adaptiveIcon": {
-        "backgroundColor": "#ffffff",
+        "backgroundColor": "#6F37FF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -37,8 +37,8 @@
       "output": "static",
       "name": "Uspeyka",
       "shortName": "Uspeyka",
-      "themeColor": "#f1f4fa",
-      "backgroundColor": "#f1f4fa"
+      "themeColor": "#F7F7F7",
+      "backgroundColor": "#F7F7F7"
     },
     "plugins": [
       "expo-router",
@@ -51,7 +51,7 @@
         "expo-notifications",
         {
           "icon": "./assets/android-icon-monochrome.png",
-          "color": "#007aff"
+          "color": "#6F37FF"
         }
       ],
       [

@@ -12,7 +12,6 @@ import {
 import { errorText, unwrap, type ActionResult } from "@/lib/action-result";
 import { AchievementToast } from "../AchievementToast";
 import { useAwards } from "../useAwards";
-import { MascotIdle } from "../MascotIdle";
 import { TeamTasks } from "./TeamTasks";
 import { TeamTimeline } from "./TeamTimeline";
 import { TeamPeople } from "./TeamPeople";
@@ -252,7 +251,6 @@ function CreateCompany({
 
   return (
     <div className={styles.create}>
-      {first ? <MascotIdle className={styles.createMascot} /> : null}
       <div className={styles.createBody}>
         <h2 className={styles.createTitle}>
           {first ? "Создайте компанию или команду" : "Новая компания"}

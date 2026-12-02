@@ -16,7 +16,7 @@ export default async function QrSettings() {
         type: "svg",
         errorCorrectionLevel: "M",
         margin: 0,
-        color: { dark: "#182244", light: "#ffffff" },
+        color: { dark: "#131313", light: "#ffffff" },
       })
     : null;
   return (

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode, type TouchEvent } from "react";
-import Image from "next/image";
 import styles from "./TaskRow.module.css";
 import listStyles from "./planner/Checklist.module.css";
 import { TaskEditor } from "./AddTaskForm";
@@ -132,23 +131,11 @@ export function TaskRow({ task, friends, busy, ...handlers }: Props) {
     .filter(Boolean)
     .join(" ");
 
-  // A mascot peeks out from behind every important open task.
-  const peek = task.important && !task.done;
   const swipeSide = dx < 0 ? "done" : dx > 0 ? "later" : null;
   const ready = Math.abs(dx) >= SWIPE_AT && (dx < 0 || canPostpone);
 
   return (
-    <div className={peek ? `${styles.wrap} ${styles.wrapPeek}` : styles.wrap}>
-      {peek ? (
-        <Image
-          src="/mascot-peek.webp"
-          alt=""
-          aria-hidden
-          width={200}
-          height={156}
-          className={styles.peek}
-        />
-      ) : null}
+    <div className={styles.wrap}>
       <div className={dx !== 0 ? `${styles.swipe} ${styles.swipeActive}` : styles.swipe}>
         {swipeSide ? (
           <div

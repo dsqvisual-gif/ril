@@ -108,7 +108,7 @@
 }
 
 .foot button {
-  color: #1757f5;
+  color: var(--accent);
   font-weight: 700;
 }
 

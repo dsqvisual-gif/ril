@@ -30,7 +30,7 @@ export function digestEmail(to: string, name: string, today: string, tasks: Dige
         : t.important
           ? ' <span style="padding:1px 7px;border-radius:99px;background:#ffe08a;color:#7a4b00;font-size:11px;font-weight:700">ВАЖНО</span>'
           : "";
-      const time = t.time ? `<span style="color:#1757f5;font-weight:700">${t.time}</span> ` : "";
+      const time = t.time ? `<span style="color:#6f37ff;font-weight:700">${t.time}</span> ` : "";
       return `<tr><td style="padding:9px 0;border-top:1px solid #eef0f6;font-size:15px">${time}${e(t.title)}${flag}</td></tr>`;
     })
     .join("");

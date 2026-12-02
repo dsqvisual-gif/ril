@@ -1,0 +1,95 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.list form,
+.slot {
+  position: relative;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 1rem;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* On the page: Google on a white card, email in ink. */
+.light {
+  background: var(--surface-solid);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* On the dark phone screen. */
+.night .light {
+  background: #f7f7f7;
+  color: #131313;
+  border: 0;
+}
+
+.night .dark {
+  background: #1e1e1e;
+  color: #f7f7f7;
+  border: 1px solid #2e2e2e;
+}
+
+.night .link {
+  color: #f7f7f7;
+  opacity: 0.85;
+}
+
+.badge {
+  position: absolute;
+  right: 12px;
+  top: -11px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}

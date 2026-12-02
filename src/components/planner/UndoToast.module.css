@@ -101,13 +101,11 @@
   }
 }
 
-:root[data-theme="dark"] .toast,
-:root[data-theme="midnight"] .toast {
+:root[data-theme$="-dark"] .toast {
   background: #f2f3f7;
   color: #1d1f27;
 }
 
-:root[data-theme="dark"] .undo,
-:root[data-theme="midnight"] .undo {
-  color: #2f5fd0;
+:root[data-theme$="-dark"] .undo {
+  color: var(--accent);
 }

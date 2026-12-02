@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
 import { ServiceWorker } from "@/components/pwa/ServiceWorker";
 import { ErrorReporter } from "@/components/ErrorReporter";
-import { THEME_COOKIE, THEMES } from "@/lib/themes";
+import { LEGACY_THEMES, PALETTE_IDS, THEME_COOKIE } from "@/lib/themes";
 
-// Runs before first paint so the chosen theme never flashes in as white.
-const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|; )${THEME_COOKIE}=([a-z]+)/);var t=m&&m[1];if(t&&${JSON.stringify(THEMES.map((t) => t.id))}.indexOf(t)>=0)document.documentElement.dataset.theme=t;}catch(e){}})();`;
+// Runs before first paint so the chosen theme never flashes in. Old theme names map to new ones.
+const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|; )${THEME_COOKIE}=([a-z-]+)/);var t=m&&m[1];var L=${JSON.stringify(LEGACY_THEMES)};if(t&&L[t])t=L[t];if(t&&${JSON.stringify(PALETTE_IDS)}.indexOf(t.replace(/-dark$/,""))>=0)document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
-const manrope = Manrope({
-  variable: "--font-jakarta",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+});
+
+// Headings only, sparingly: the budget app's display face.
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin", "cyrillic"],
+  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -31,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={manrope.variable} suppressHydrationWarning>
+    <html lang="ru" className={`${onest.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

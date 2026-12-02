@@ -6,36 +6,22 @@
 
 .logo {
   display: block;
-  height: 38px;
+  height: 30px;
   width: auto;
 }
 
 .mark {
   display: block;
-  height: 40px;
+  height: 34px;
   width: auto;
 }
 
 @media (max-width: 720px) {
   .logo {
-    height: 32px;
+    height: 26px;
   }
 
   .mark {
-    height: 36px;
+    height: 32px;
   }
-}
-
-.onDark {
-  display: none;
-}
-
-:global([data-theme="dark"]) .onLight,
-:global([data-theme="midnight"]) .onLight {
-  display: none;
-}
-
-:global([data-theme="dark"]) .onDark,
-:global([data-theme="midnight"]) .onDark {
-  display: block;
 }

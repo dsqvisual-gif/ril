@@ -32,7 +32,6 @@ import { fromDateKey, todayKey } from "@/lib/dates";
 import { AchievementToast } from "./AchievementToast";
 import { useAwards } from "./useAwards";
 import { DoneCelebration } from "./DoneCelebration";
-import { MascotIdle } from "./MascotIdle";
 import styles from "./GoalsBoard.module.css";
 
 type Props = {
@@ -125,7 +124,6 @@ export function GoalsBoard({ initialGoals }: Props) {
 
       {goals.length === 0 ? (
         <div className={styles.empty}>
-          <MascotIdle className={styles.emptyMascot} />
           <p className={styles.emptyTitle}>Пока ни одной цели</p>
           <p className={styles.emptyText}>
             Начни с чего-то конкретного: «Прочитать 5 книг», «Пробежать 10 км», «Выучить 300

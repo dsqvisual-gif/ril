@@ -26,9 +26,9 @@ function html(purpose: CodePurpose, code: string): string {
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:20px;padding:32px 28px">
         <tr><td>
-          <img src="${SITE_URL}/email-logo.png" width="150" height="34" alt="Uspeyka" style="display:block;border:0">
+          <img src="${SITE_URL}/email-logo.png" width="150" height="29" alt="Uspeyka" style="display:block;border:0">
           <p style="margin:28px 0 12px;font-size:16px;line-height:1.5">${INTRO[purpose]}</p>
-          <p style="margin:0 0 24px;font-size:36px;font-weight:800;letter-spacing:10px;color:#1757f5">${digits}</p>
+          <p style="margin:0 0 24px;font-size:36px;font-weight:800;letter-spacing:10px;color:#6f37ff">${digits}</p>
           <p style="margin:0;font-size:14px;line-height:1.5;color:#5a6280">Код действует 10 минут. Если это были не вы — просто проигнорируйте письмо: без кода никто не войдёт в ваш аккаунт.</p>
         </td></tr>
       </table>
@@ -82,7 +82,7 @@ export function letter(inner: string, footer: string): string {
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:20px;padding:28px 26px">
         <tr><td>
-          <img src="${SITE_URL}/email-logo.png" width="150" height="34" alt="Uspeyka" style="display:block;border:0">
+          <img src="${SITE_URL}/email-logo.png" width="150" height="29" alt="Uspeyka" style="display:block;border:0">
           ${inner}
         </td></tr>
       </table>
@@ -97,7 +97,7 @@ export function escapeHtmlText(value: string): string {
 }
 
 export function button(href: string, label: string): string {
-  return `<a href="${href}" style="display:inline-block;margin-top:20px;padding:12px 22px;border-radius:999px;background:#1757f5;color:#ffffff;font-weight:700;text-decoration:none">${escapeHtml(label)}</a>`;
+  return `<a href="${href}" style="display:inline-block;margin-top:20px;padding:12px 22px;border-radius:14px;background:#6f37ff;color:#ffffff;font-weight:700;text-decoration:none">${escapeHtml(label)}</a>`;
 }
 
 /**

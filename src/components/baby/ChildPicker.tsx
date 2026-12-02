@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Image from "next/image";
 import { deleteChild, saveChild, type ChildDTO } from "@/lib/actions/baby";
 import { errorText, unwrap } from "@/lib/action-result";
 import { todayKey } from "@/lib/dates";
@@ -146,7 +145,6 @@ function ChildForm({
     <form className={styles.childForm} onSubmit={submit}>
       {first ? (
         <div className={styles.welcome}>
-          <Image src="/mascot.webp" alt="" width={640} height={1028} className={styles.welcomeMascot} />
           <div>
             <h1 className={styles.welcomeTitle}>Расскажите о малыше</h1>
             <p className={styles.welcomeText}>

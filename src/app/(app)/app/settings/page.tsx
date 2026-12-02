@@ -5,7 +5,7 @@ import { SettingsGroup, SettingsRow } from "@/components/settings/SettingsNav";
 import { logoutAction } from "@/lib/actions/logout";
 import { avatarSrc } from "@/lib/avatar";
 import { settingsUser } from "@/lib/settings-user";
-import { THEMES } from "@/lib/themes";
+import { DEFAULT_THEME, normalizeTheme, themeName } from "@/lib/themes";
 import styles from "@/components/settings/SettingsHub.module.css";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function SettingsHub() {
   const user = await settingsUser();
-  const theme = THEMES.find((t) => t.id === user.theme)?.name ?? "Светлая";
+  const theme = themeName(normalizeTheme(user.theme) ?? DEFAULT_THEME);
   const reminders = user._count.reminders;
 
   return (

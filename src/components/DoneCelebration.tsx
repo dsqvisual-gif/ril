@@ -1,16 +1,16 @@
 "use client";
 
+import { LogoMark } from "./Brand";
 import { useEffect } from "react";
-import Image from "next/image";
 import styles from "./DoneCelebration.module.css";
 
 const BITS = [
-  { x: "-130px", y: "-120px", c: "#1757f5", d: "0.18s" },
+  { x: "-130px", y: "-120px", c: "var(--accent)", d: "0.18s" },
   { x: "125px", y: "-130px", c: "#ffcc1f", d: "0.2s" },
   { x: "-150px", y: "-30px", c: "#fc6307", d: "0.22s" },
   { x: "150px", y: "-40px", c: "#34c759", d: "0.19s" },
   { x: "-70px", y: "-170px", c: "#ffcc1f", d: "0.21s" },
-  { x: "75px", y: "-175px", c: "#1757f5", d: "0.23s" },
+  { x: "75px", y: "-175px", c: "var(--accent)", d: "0.23s" },
   { x: "0px", y: "-195px", c: "#fc6307", d: "0.2s" },
   { x: "-110px", y: "40px", c: "#34c759", d: "0.24s" },
   { x: "115px", y: "35px", c: "#ffcc1f", d: "0.22s" },
@@ -49,14 +49,7 @@ export function DoneCelebration({ onDone }: Props) {
         </div>
         <p className={styles.bubble}>Ура!</p>
         <div className={styles.jump} aria-hidden>
-          <Image
-            src="/mascot.webp"
-            alt=""
-            width={640}
-            height={1028}
-            className={styles.mascot}
-            sizes="150px"
-          />
+          <LogoMark className={styles.mascot} />
         </div>
         <div className={styles.shadow} aria-hidden />
       </div>

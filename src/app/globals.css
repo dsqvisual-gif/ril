@@ -1,105 +1,208 @@
 :root {
-  --bg-top: #f5f7fb;
-  --bg-bottom: #e8eef8;
-  --glow-1: #dbe7ff;
-  --glow-2: #e8f4ff;
-  --surface: rgba(255, 255, 255, 0.72);
+  --bg: #f7f7f7;
+  --bg-top: var(--bg);
+  --bg-bottom: var(--bg);
+  --glow-1: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  --glow-2: var(--bg);
+  --surface: #ffffff;
   --surface-solid: #ffffff;
-  --surface-muted: #f6f8fc;
-  --surface-faint: rgba(255, 255, 255, 0.45);
-  --track: #e9edf6;
-  --fill: rgba(0, 0, 0, 0.05);
-  --ink: #1d1d1f;
-  --ink-secondary: #6e6e73;
-  --ink-tertiary: #86868b;
-  --accent: #007aff;
+  --surface-muted: #f1f1f2;
+  --surface-faint: rgba(255, 255, 255, 0.6);
+  --track: #ececee;
+  --fill: rgba(19, 19, 19, 0.05);
+  --ink: #131313;
+  --ink-secondary: #66666b;
+  --ink-tertiary: #8a8a8f;
+  --accent: #6f37ff;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --on-accent: #ffffff;
-  --success: #34c759;
-  --danger: #ff3b30;
-  --tint-warn: #fff6e5;
-  --tint-danger: #ffe7e4;
+  --success: #12b76a;
+  --danger: #e5484d;
+  --tint-warn: #fff6e0;
+  --tint-danger: #ffe9e8;
   --warn-ink: #8a5a12;
-  --border: rgba(0, 0, 0, 0.06);
-  --shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
-  --shadow-soft: 0 2px 12px rgba(15, 23, 42, 0.06);
-  --radius: 16px;
-  --radius-sm: 12px;
-  --font: var(--font-jakarta), "Segoe UI", sans-serif;
+  --border: #e6e6e8;
+  --shadow: 0 1px 2px rgba(19, 19, 19, 0.04), 0 12px 30px -18px rgba(19, 19, 19, 0.18);
+  --shadow-soft: 0 1px 2px rgba(19, 19, 19, 0.04), 0 6px 18px -12px rgba(19, 19, 19, 0.14);
+  --radius: 20px;
+  --radius-sm: 13px;
+  --font: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: var(--font-unbounded), var(--font);
 }
 
-/* ---------- colour themes (chosen in the profile) ---------- */
+/* ---------- colour themes: a palette, light or dark (chosen in the profile) ---------- */
 
-[data-theme="pink"] {
-  --bg-top: #fff5f9;
-  --bg-bottom: #ffe3ee;
-  --glow-1: #ffd6e7;
-  --glow-2: #ffe8f1;
-  --accent: #e64980;
-  --tint-warn: #fff3e8;
-}
-
-[data-theme="lavender"] {
-  --bg-top: #f7f5ff;
-  --bg-bottom: #e9e3ff;
-  --glow-1: #e0d8ff;
-  --glow-2: #efeaff;
-  --accent: #7950f2;
-}
-
-[data-theme="mint"] {
-  --bg-top: #f2fcf8;
-  --bg-bottom: #dcf5ea;
-  --glow-1: #c9f2df;
-  --glow-2: #e3f9ef;
-  --accent: #0ca678;
-}
-
-[data-theme="peach"] {
-  --bg-top: #fff8f1;
-  --bg-bottom: #ffe8d6;
-  --glow-1: #ffdcc2;
-  --glow-2: #ffeedd;
-  --accent: #f76707;
-}
-
-[data-theme="ocean"] {
-  --bg-top: #f0f8ff;
-  --bg-bottom: #d6ecff;
-  --glow-1: #c5e3ff;
-  --glow-2: #dff0ff;
-  --accent: #1971c2;
-}
-
-[data-theme="dark"],
-[data-theme="midnight"] {
-  --surface: rgba(30, 33, 40, 0.78);
-  --surface-solid: #1b1e24;
-  --surface-muted: #23272f;
+[data-theme$="-dark"] {
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-solid: #1c1c1c;
+  --surface-muted: #262626;
   --surface-faint: rgba(255, 255, 255, 0.04);
-  --track: #2c313b;
+  --track: #2e2e2e;
   --fill: rgba(255, 255, 255, 0.07);
-  --ink: #f2f3f5;
-  --ink-secondary: #a8adb8;
-  --ink-tertiary: #7d8390;
-  --accent: #4c9dff;
+  --ink: #f7f7f7;
+  --ink-secondary: #a3a3a8;
+  --ink-tertiary: #7c7c82;
+  --success: #32d583;
+  --danger: #ff6b5e;
   --tint-warn: #3a2f17;
   --tint-danger: #3d1f1d;
   --warn-ink: #ffc96b;
-  --border: rgba(255, 255, 255, 0.08);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --bg-top: #0f1115;
-  --bg-bottom: #14171c;
-  --glow-1: #1a2233;
-  --glow-2: #161c27;
+  --border: #2c2c2e;
+  --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+  --shadow-soft: 0 6px 18px -12px rgba(0, 0, 0, 0.7);
+  --glow-1: color-mix(in srgb, var(--accent) 9%, var(--bg));
+}
+
+[data-theme="violet-dark"] {
+  --accent: #8f63ff;
+  --on-accent: #ffffff;
+  --bg: #15131b;
+  --surface: #1c1b21;
+  --surface-solid: #1c1b21;
+  --surface-muted: #242328;
+  --track: #2b2b2e;
+}
+
+[data-theme="blue"] {
+  --accent: #0067f4;
+  --on-accent: #ffffff;
+}
+
+[data-theme="blue-dark"] {
+  --accent: #3888f6;
+  --on-accent: #ffffff;
+  --bg: #0d1421;
+  --surface: #161c26;
+  --surface-solid: #161c26;
+  --surface-muted: #1f242c;
+  --track: #272b32;
+}
+
+[data-theme="green"] {
+  --accent: #08a868;
+  --on-accent: #ffffff;
+}
+
+[data-theme="green-dark"] {
+  --accent: #0ac67c;
+  --on-accent: #131313;
+  --bg: #0e2121;
+  --surface: #172525;
+  --surface-solid: #172525;
+  --surface-muted: #202c2c;
+  --track: #283232;
+}
+
+[data-theme="yellow"] {
+  --accent: #b98900;
+  --on-accent: #ffffff;
+}
+
+[data-theme="yellow-dark"] {
+  --accent: #fccc06;
+  --on-accent: #131313;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-solid: #1c1c1c;
+  --surface-muted: #262626;
+  --track: #2e2e2e;
+}
+
+[data-theme="orange"] {
+  --accent: #f65f2a;
+  --on-accent: #ffffff;
+}
+
+[data-theme="orange-dark"] {
+  --accent: #f65f2a;
+  --on-accent: #ffffff;
+  --bg: #1c161a;
+  --surface: #221d20;
+  --surface-solid: #221d20;
+  --surface-muted: #292528;
+  --track: #2f2c2e;
+}
+
+[data-theme="red"] {
+  --accent: #ff2d2c;
+  --on-accent: #ffffff;
+}
+
+[data-theme="red-dark"] {
+  --accent: #ff2d2c;
+  --on-accent: #ffffff;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-solid: #1c1c1c;
+  --surface-muted: #262626;
+  --track: #2e2e2e;
+}
+
+[data-theme="rose"] {
+  --accent: #ff2c5f;
+  --on-accent: #ffffff;
+}
+
+[data-theme="rose-dark"] {
+  --accent: #ff2c5f;
+  --on-accent: #ffffff;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-solid: #1c1c1c;
+  --surface-muted: #262626;
+  --track: #2e2e2e;
+}
+
+[data-theme="cyan"] {
+  --accent: #0098c2;
+  --on-accent: #ffffff;
+}
+
+[data-theme="cyan-dark"] {
+  --accent: #00d2f7;
+  --on-accent: #131313;
+  --bg: #0f1d23;
+  --surface: #172327;
+  --surface-solid: #172327;
+  --surface-muted: #202a2e;
+  --track: #283033;
+}
+
+[data-theme="sand"] {
+  --accent: #a8845c;
+  --on-accent: #ffffff;
+}
+
+[data-theme="sand-dark"] {
+  --accent: #ebceac;
+  --on-accent: #131313;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-solid: #1c1c1c;
+  --surface-muted: #262626;
+  --track: #2e2e2e;
+}
+
+[data-theme="mono"] {
+  --accent: #131313;
+  --on-accent: #ffffff;
+}
+
+[data-theme="mono-dark"] {
+  --accent: #f2f2f2;
+  --on-accent: #131313;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-solid: #1c1c1c;
+  --surface-muted: #262626;
+  --track: #2e2e2e;
 }
 
 /* ---------- mom mode: warm and soft, over any light theme ---------- */
 
-:root:has(.mom-mode):not([data-theme="dark"]):not([data-theme="midnight"]) {
-  --bg-top: #fff9f4;
-  --bg-bottom: #fdece4;
+:root:has(.mom-mode):not([data-theme$="-dark"]) {
+  --bg: #fff8f3;
   --glow-1: #ffe1d6;
   --glow-2: #fff0e0;
   --accent: #e8637a;
@@ -113,23 +216,9 @@
   --radius-sm: 16px;
 }
 
-:root:has(.mom-mode)[data-theme="dark"],
-:root:has(.mom-mode)[data-theme="midnight"] {
+:root:has(.mom-mode)[data-theme$="-dark"] {
   --accent: #ff8fa3;
   --on-accent: #2a1016;
-}
-
-[data-theme="midnight"] {
-  --surface: rgba(22, 34, 74, 0.78);
-  --surface-solid: #14204a;
-  --surface-muted: #1a2959;
-  --track: #24336a;
-  --accent: #74c0fc;
-  --on-accent: #0b1530;
-  --bg-top: #0b1530;
-  --bg-bottom: #0e1b3d;
-  --glow-1: #1b2c66;
-  --glow-2: #13204a;
 }
 
 * {
@@ -143,8 +232,7 @@ html {
   color-scheme: light;
 }
 
-[data-theme="dark"],
-[data-theme="midnight"] {
+[data-theme$="-dark"] {
   color-scheme: dark;
 }
 
@@ -160,11 +248,15 @@ body {
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, var(--glow-1) 0%, transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, var(--glow-2) 0%, transparent 50%),
-    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  background: radial-gradient(1100px 520px at 15% -12%, var(--glow-1) 0%, transparent 60%), var(--bg);
   background-attachment: fixed;
+}
+
+/* Page titles in the budget app's display face; everything else stays in Onest. */
+h1 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 a {
@@ -212,7 +304,7 @@ button {
   justify-content: center;
   gap: 0.4rem;
   padding: 0.75rem 1.25rem;
-  border-radius: 999px;
+  border-radius: 14px;
   font-weight: 600;
   font-size: 0.95rem;
   transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
@@ -225,7 +317,6 @@ button {
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .btn-primary:hover {
