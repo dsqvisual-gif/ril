@@ -1,0 +1,92 @@
+# Приложение: веб-версия (danil.expo.app) и сборка Android (APK) через EAS.
+#
+# - Веб-версия выкладывается сама при пуше в main, если менялось что-то в mobile/.
+# - APK собирается по тегу android-* (например android-5) или вручную: Actions → Mobile → Run workflow.
+#
+# Нужен секрет репозитория EXPO_TOKEN (робот uspeyka-github, роль Developer, аккаунт goguapps-team).
+
+name: Mobile
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+    tags: ["android-*"]
+  workflow_dispatch:
+    inputs:
+      web:
+        description: "Выложить веб-версию (danil.expo.app)"
+        type: boolean
+        default: true
+      android:
+        description: "Собрать APK (профиль preview)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npx eslint src
+
+  web:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.web || github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Экспорт веб-версии
+        run: rm -rf dist && npx expo export -p web
+      - name: Выкладка на danil.expo.app
+        run: npx eas-cli@latest deploy --prod --non-interactive
+      - name: Проверка, что выложилась новая версия
+        run: |
+          want=$(grep -o '_layout-[A-Za-z0-9_-]*\.js' dist/index.html | head -1)
+          echo "Ожидаем: $want"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL https://danil.expo.app/ | grep -q "$want"; then echo "На сайте новая версия"; exit 0; fi
+            sleep 20
+          done
+          echo "::warning::На danil.expo.app пока старая версия. Повторяю выкладку."
+          npx eas-cli@latest deploy --prod --non-interactive
+
+  android:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.android || startsWith(github.ref, 'refs/tags/android-')
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Сборка APK в EAS (ссылка на сборку будет в логе)
+        run: npx eas-cli@latest build -p android --profile preview --non-interactive --no-wait
