@@ -71,7 +71,6 @@ export default function Welcome() {
       <Glow w={width} h={height} color={c.accent} />
       <View style={[styles.top, { top: ins.top + 14 }]}>
         <Logo height={22} mark={c.accent} ink="#f7f7f7" />
-        <Text style={styles.topText}>{new Date().getFullYear()}</Text>
       </View>
       <View style={[styles.headline, { top: height * 0.24 }]}>
         {["Планируй,", "успевай,", "живи в своём", "темпе"].map((l) => (
@@ -128,7 +127,6 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   root: { flex: 1, overflow: "hidden" },
   top: { position: "absolute", left: 20, right: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between", zIndex: 2 },
-  topText: { fontSize: 13, color: "#ffffffa0" },
   headline: { position: "absolute", left: 20, right: 20 },
   big: { fontFamily: FONT.headSemi, color: "#ffffffe6", letterSpacing: -1.2 },
   bottom: { flex: 1, justifyContent: "flex-end", paddingHorizontal: 20, gap: 12 },

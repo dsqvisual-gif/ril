@@ -90,7 +90,6 @@ export default async function HomePage() {
         </div>
         <div className={styles.mtop}>
           <Brand href="/" />
-          <span>{today.getFullYear()}</span>
         </div>
         <h1 className={styles.mbig}>
           <span>Планируй,</span>
@@ -106,9 +105,6 @@ export default async function HomePage() {
       <div className={styles.desk}>
         <header className={styles.header}>
           <Brand href="/" />
-          <Link href="/login" className={styles.headerLink}>
-            Войти
-          </Link>
         </header>
 
         <section className={styles.hero}>
