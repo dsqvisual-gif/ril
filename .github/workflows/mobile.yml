@@ -27,6 +27,10 @@ on:
         description: "Собрать AAB для Google Play (профиль production)"
         type: boolean
         default: false
+      status:
+        description: "Только показать последние сборки Android"
+        type: boolean
+        default: false
 
 concurrency:
   group: mobile-${{ github.ref }}
@@ -118,3 +122,21 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Сборка AAB для Google Play в EAS (ссылка на сборку будет в логе)
         run: npx eas build -p android --profile production --non-interactive --no-wait
+
+  status:
+    if: github.event_name == 'workflow_dispatch' && inputs.status
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Последние сборки Android
+        run: |
+          npx eas build:list -p android --limit 4 --non-interactive --json > builds.json
+          node -e 'for (const b of require("./builds.json")) console.log(["BUILD", b.id, b.status, b.buildProfile, "№" + b.appBuildVersion, b.gitCommitHash?.slice(0, 7), b.artifacts?.buildUrl ?? "-"].join(" "))'
