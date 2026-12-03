@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Icon } from "@/components/ui";
 import { useAccount } from "@/account/account-context";
 import type { AccountUser } from "@/account/api";
-import { pickAvatar } from "@/account/photo";
+import { pickAvatar, type PhotoSource } from "@/account/photo";
 import { useRpc } from "@/account/use-rpc";
 import { AccountAvatar } from "@/components/AccountAvatar";
 import { Field } from "@/components/account/Field";
@@ -18,6 +19,8 @@ export default function ProfileSettings() {
   const [name, setName] = useState(user?.name ?? "");
   const [nick, setNick] = useState(user?.username ?? "");
   const [busy, setBusy] = useState<"photo" | "name" | "nick" | null>(null);
+  // On the phone: a choice of camera or gallery first. The browser version opens its own picker.
+  const [choosing, setChoosing] = useState(false);
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
 
   if (!user) return null;
@@ -37,9 +40,10 @@ export default function ProfileSettings() {
 
   const refresh = async () => replaceUser(await call<AccountUser>("account.profile"));
 
-  const changePhoto = () =>
+  const changePhoto = (source: PhotoSource) =>
     run("photo", async () => {
-      const dataUrl = await pickAvatar();
+      setChoosing(false);
+      const dataUrl = await pickAvatar(source);
       if (!dataUrl) return null;
       await call("avatar.set", dataUrl);
       await refresh();
@@ -84,10 +88,33 @@ export default function ProfileSettings() {
             ) : null}
           </View>
           <View style={{ flex: 1, gap: 8 }}>
-            <Small title={user.avatar ? "Сменить фото" : "Поставить фото"} onPress={() => void changePhoto()} disabled={busy !== null} />
+            <Small
+              title={user.avatar ? "Сменить фото" : "Поставить фото"}
+              onPress={() => (Platform.OS === "web" ? void changePhoto("library") : setChoosing((v) => !v))}
+              disabled={busy !== null}
+            />
             {uploaded ? <Small title="Убрать фото" ghost onPress={() => void removePhoto()} disabled={busy !== null} /> : null}
           </View>
         </View>
+        {choosing ? (
+          <View style={styles.choices}>
+            {(
+              [
+                ["camera", "camera-outline", "Сделать фото"],
+                ["library", "images-outline", "Выбрать из галереи"],
+              ] as const
+            ).map(([source, icon, label]) => (
+              <Pressable
+                key={source}
+                onPress={() => void changePhoto(source)}
+                style={({ pressed }) => [styles.choice, { backgroundColor: c.surfaceMuted, opacity: pressed ? 0.8 : 1 }]}
+              >
+                <Icon name={icon} color={c.accent} size={22} />
+                <Text style={{ color: c.ink, fontWeight: "600", fontSize: 14 }}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
       </View>
 
       <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
@@ -143,6 +170,8 @@ const styles = StyleSheet.create({
   card: { borderRadius: radius.lg, borderWidth: 1, padding: 16, gap: 12 },
   photoRow: { flexDirection: "row", alignItems: "center", gap: 18 },
   photoBusy: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, borderRadius: 42, backgroundColor: "rgba(0,0,0,0.35)", alignItems: "center", justifyContent: "center" },
+  choices: { flexDirection: "row", gap: 10 },
+  choice: { flex: 1, alignItems: "center", gap: 6, paddingVertical: 14, borderRadius: radius.md },
   btn: { alignSelf: "flex-start", paddingHorizontal: 18, paddingVertical: 11, borderRadius: radius.pill },
   message: { fontSize: 15, fontWeight: "700", textAlign: "center" },
 });

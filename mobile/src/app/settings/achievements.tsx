@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
@@ -10,14 +11,31 @@ import { radius, usePalette } from "@/theme/theme";
 
 type Overview = { stats: Stats; unlocked: { code: string; at: string }[] };
 
-const NUMBERS: { stat: StatKey; icon: string; label: string }[] = [
-  { stat: "tasksDone", icon: "✅", label: "дел сделано" },
-  { stat: "bestDay", icon: "⚡", label: "рекорд за день" },
-  { stat: "bestStreak", icon: "🔥", label: "дней — лучшая серия" },
-  { stat: "useStreak", icon: "📅", label: "дней подряд заходите" },
-  { stat: "goalsDone", icon: "🌈", label: "целей достигнуто" },
-  { stat: "daysWithUs", icon: "🎂", label: "дней с нами" },
+type IonName = keyof typeof Ionicons.glyphMap;
+
+const NUMBERS: { stat: StatKey; icon: IonName; label: string }[] = [
+  { stat: "tasksDone", icon: "checkmark-done-outline", label: "дел сделано" },
+  { stat: "bestDay", icon: "flash-outline", label: "рекорд за день" },
+  { stat: "bestStreak", icon: "flame-outline", label: "дней — лучшая серия" },
+  { stat: "useStreak", icon: "calendar-number-outline", label: "дней подряд заходите" },
+  { stat: "goalsDone", icon: "flag-outline", label: "целей достигнуто" },
+  { stat: "daysWithUs", icon: "gift-outline", label: "дней с нами" },
 ];
+
+/** An achievement's icon in a rounded square: the accent when earned, grey with a small lock when not. */
+function Badge({ name, got, hidden }: { name: string; got: boolean; hidden: boolean }) {
+  const c = usePalette();
+  return (
+    <View style={[styles.badge, { backgroundColor: got ? c.accent : c.surfaceMuted }]}>
+      <Ionicons name={(hidden ? "help-outline" : name) as IonName} size={24} color={got ? c.onAccent : c.inkTertiary} />
+      {!got && !hidden ? (
+        <View style={[styles.lock, { backgroundColor: c.surface, borderColor: c.border }]}>
+          <Ionicons name="lock-closed-outline" size={11} color={c.inkSecondary} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
 
 /** The same achievements and numbers as on the website. */
 export default function AchievementsScreen() {
@@ -46,7 +64,9 @@ export default function AchievementsScreen() {
           <View style={styles.grid}>
             {NUMBERS.map((n) => (
               <View key={n.stat} style={[styles.tile, { backgroundColor: c.surface, borderColor: c.border }]}>
-                <Text style={styles.tileIcon}>{n.icon}</Text>
+                <View style={[styles.tileIcon, { backgroundColor: c.accentSoft }]}>
+                  <Ionicons name={n.icon} size={18} color={c.accent} />
+                </View>
                 <Text style={[styles.tileValue, { color: c.ink }]}>{data.stats[n.stat].toLocaleString("ru-RU")}</Text>
                 <Text style={[styles.tileLabel, { color: c.inkSecondary }]}>{n.label}</Text>
               </View>
@@ -62,16 +82,16 @@ export default function AchievementsScreen() {
                 return (
                   <View
                     key={a.code}
-                    style={[styles.card, { backgroundColor: got ? c.tintWarn : c.surface, borderColor: c.border, opacity: got ? 1 : 0.85 }]}
+                    style={[styles.card, { backgroundColor: c.surface, borderColor: got ? c.accent : c.border }]}
                   >
-                    <Text style={styles.icon}>{hidden ? "❔" : got ? a.icon : "🔒"}</Text>
+                    <Badge name={a.icon} got={Boolean(got)} hidden={Boolean(hidden)} />
                     <View style={{ flex: 1, gap: 3 }}>
                       <Text style={[styles.name, { color: c.ink }]}>{hidden ? "Секретное достижение" : a.title}</Text>
                       <Text style={[styles.desc, { color: c.inkSecondary }]}>
                         {hidden ? "Откроется, когда вы сделаете что-то особенное" : a.description}
                       </Text>
                       {got ? (
-                        <Text style={[styles.small, { color: c.warnInk }]}>
+                        <Text style={[styles.small, { color: c.accent }]}>
                           Получено {format(new Date(got), "d MMMM yyyy", { locale: ru })} · {data.stats[a.stat]} {STAT_LABELS[a.stat]}
                         </Text>
                       ) : hidden ? null : (
@@ -97,12 +117,13 @@ export default function AchievementsScreen() {
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   tile: { width: "48%", flexGrow: 1, borderWidth: 1, borderRadius: radius.md, padding: 12, gap: 2 },
-  tileIcon: { fontSize: 18 },
+  tileIcon: { width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", marginBottom: 4 },
   tileValue: { fontSize: 24, fontWeight: "800" },
   tileLabel: { fontSize: 13 },
   cat: { fontSize: 20, fontWeight: "800", marginTop: 8 },
   card: { flexDirection: "row", gap: 12, borderWidth: 1, borderRadius: radius.md, padding: 12, alignItems: "flex-start" },
-  icon: { fontSize: 28 },
+  badge: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  lock: { position: "absolute", right: -4, bottom: -4, width: 20, height: 20, borderRadius: 7, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   name: { fontSize: 16, fontWeight: "700" },
   desc: { fontSize: 13, lineHeight: 18 },
   small: { fontSize: 12, fontWeight: "600" },

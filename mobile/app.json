@@ -30,6 +30,9 @@
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "permissions": [
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -58,7 +61,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Uspeyka берёт фото из галереи, чтобы поставить его на аватар профиля.",
-          "cameraPermission": false,
+          "cameraPermission": "Uspeyka открывает камеру, чтобы вы могли сфотографироваться для аватара профиля.",
           "microphonePermission": false
         }
       ]

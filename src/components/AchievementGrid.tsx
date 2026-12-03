@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import { ACHIEVEMENTS, CATEGORIES, STAT_LABELS, type StatKey, type Stats } from "@/lib/achievements";
+import { AchievementIcon } from "./AchievementIcon";
 import styles from "./AchievementGrid.module.css";
 
 type Props = {
@@ -40,7 +41,9 @@ export function AchievementGrid({ stats, unlocked }: Props) {
           <div className={styles.nextList}>
             {next.map(({ a, ratio }) => (
               <div key={a.code} className={styles.nextItem}>
-                <span className={styles.nextIcon}>{a.icon}</span>
+                <span className={styles.nextIcon}>
+                  <AchievementIcon name={a.icon} size={22} />
+                </span>
                 <div className={styles.nextBody}>
                   <p className={styles.nextName}>{a.title}</p>
                   <p className={styles.nextDesc}>{a.description}</p>
@@ -81,7 +84,14 @@ export function AchievementGrid({ stats, unlocked }: Props) {
                     key={a.code}
                     className={`${styles.card} ${isOpen ? styles.open : styles.locked} ${hidden ? styles.secret : ""}`}
                   >
-                    <div className={styles.icon}>{hidden ? "?" : a.icon}</div>
+                    <div className={styles.icon}>
+                      <AchievementIcon name={hidden ? "help-outline" : a.icon} size={24} />
+                      {!isOpen && !hidden ? (
+                        <span className={styles.lock}>
+                          <AchievementIcon name="lock-closed-outline" size={11} />
+                        </span>
+                      ) : null}
+                    </div>
                     <h3>{hidden ? "Секретное достижение" : a.title}</h3>
                     <p>{hidden ? "Откроется, когда ты сделаешь что-то особенное" : a.description}</p>
                     {isOpen ? (
@@ -117,16 +127,16 @@ export function AchievementGrid({ stats, unlocked }: Props) {
 }
 
 const NUMBERS: { stat: StatKey; icon: string; label: string; format?: (n: number) => string }[] = [
-  { stat: "tasksDone", icon: "✅", label: "дел сделано" },
-  { stat: "importantDone", icon: "⭐", label: "важных из них" },
-  { stat: "bestDay", icon: "⚡", label: "рекорд дел за день" },
-  { stat: "bestStreak", icon: "🔥", label: "дней — лучшая серия дел" },
-  { stat: "useStreak", icon: "📅", label: "дней подряд заходишь" },
-  { stat: "activeDays", icon: "☕", label: "дней в Uspeyka" },
-  { stat: "daysWithUs", icon: "🎂", label: "дней с нами" },
-  { stat: "minutesInApp", icon: "⏱️", label: "в приложении", format: formatMinutes },
-  { stat: "goalsDone", icon: "🌈", label: "целей достигнуто" },
-  { stat: "sharedDone", icon: "👯", label: "совместных дел" },
+  { stat: "tasksDone", icon: "checkmark-done-outline", label: "дел сделано" },
+  { stat: "importantDone", icon: "star-outline", label: "важных из них" },
+  { stat: "bestDay", icon: "flash-outline", label: "рекорд дел за день" },
+  { stat: "bestStreak", icon: "flame-outline", label: "дней — лучшая серия дел" },
+  { stat: "useStreak", icon: "calendar-number-outline", label: "дней подряд заходишь" },
+  { stat: "activeDays", icon: "cafe-outline", label: "дней в Uspeyka" },
+  { stat: "daysWithUs", icon: "gift-outline", label: "дней с нами" },
+  { stat: "minutesInApp", icon: "stopwatch-outline", label: "в приложении", format: formatMinutes },
+  { stat: "goalsDone", icon: "flag-outline", label: "целей достигнуто" },
+  { stat: "sharedDone", icon: "people-outline", label: "совместных дел" },
 ];
 
 /** The person's own totals: they keep growing after every achievement is earned. */
@@ -138,7 +148,7 @@ function MyNumbers({ stats }: { stats: Stats }) {
         {NUMBERS.map((n) => (
           <div key={n.stat} className={styles.numberTile}>
             <span className={styles.numberIcon} aria-hidden>
-              {n.icon}
+              <AchievementIcon name={n.icon} size={18} />
             </span>
             <b className={styles.numberValue}>
               {n.format ? n.format(stats[n.stat]) : formatNumber(stats[n.stat])}

@@ -59,29 +59,42 @@
 }
 
 .locked {
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .icon {
+  position: relative;
   width: 46px;
   height: 46px;
   border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 1.5rem;
   margin-bottom: 0.25rem;
 }
 
 .open .icon {
-  background: linear-gradient(145deg, #ffd60a, #ff9f0a);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .locked .icon {
   background: var(--surface-muted);
   color: var(--ink-tertiary);
-  filter: grayscale(1);
-  opacity: 0.75;
+}
+
+/* A small lock on icons not earned yet. */
+.lock {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
 }
 
 .secret {
@@ -90,8 +103,7 @@
 }
 
 .secret .icon {
-  filter: none;
-  font-weight: 800;
+  color: var(--ink-secondary);
 }
 
 .date {
@@ -177,8 +189,13 @@
 
 .nextIcon {
   flex: none;
-  font-size: 1.6rem;
-  line-height: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .nextBody {
@@ -266,7 +283,13 @@
 }
 
 .numberIcon {
-  font-size: 1.1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .numberValue {

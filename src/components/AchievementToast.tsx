@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { AchievementIcon } from "./AchievementIcon";
 import styles from "./AchievementToast.module.css";
 
 type Props = {
@@ -8,7 +9,7 @@ type Props = {
   onClose: () => void;
   /** "error" shows a failure message instead of an unlocked achievement. */
   kind?: "achievement" | "error";
-  /** Emoji of the unlocked achievement. */
+  /** Icon name of the unlocked achievement (Ionicons). */
   icon?: string;
 };
 
@@ -21,7 +22,7 @@ export function AchievementToast({ title, onClose, kind = "achievement", icon }:
 
   return (
     <div className={`${styles.toast} ${error ? styles.error : ""}`} role={error ? "alert" : "status"}>
-      <span className={styles.badge}>{error ? "!" : (icon ?? "★")}</span>
+      <span className={styles.badge}>{error ? "!" : <AchievementIcon name={icon ?? "trophy-outline"} size={22} />}</span>
       <div>
         <p className={styles.label}>{error ? "Не получилось" : "Новое достижение"}</p>
         <p className={styles.title}>{title}</p>
