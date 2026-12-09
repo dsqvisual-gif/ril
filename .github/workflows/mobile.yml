@@ -31,6 +31,10 @@ on:
         description: "Только показать последние сборки Android"
         type: boolean
         default: false
+      errors:
+        description: "Показать открытые ошибки сайта"
+        type: boolean
+        default: false
 
 concurrency:
   group: mobile-${{ github.ref }}
@@ -140,3 +144,18 @@ jobs:
         run: |
           npx eas build:list -p android --limit 4 --non-interactive --json > builds.json
           node -e 'for (const b of require("./builds.json")) console.log(["BUILD", b.id, b.status, b.buildProfile, "№" + b.appBuildVersion, b.gitCommitHash?.slice(0, 7), b.artifacts?.buildUrl ?? "-"].join(" "))'
+
+  errors:
+    if: github.event_name == 'workflow_dispatch' && inputs.errors
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    env:
+      ERRORS_TOKEN: ${{ secrets.ERRORS_TOKEN }}
+    steps:
+      - name: Открытые ошибки сайта
+        run: |
+          if [ -z "$ERRORS_TOKEN" ]; then echo "NO_ERRORS_TOKEN"; exit 0; fi
+          curl -fsS -H "Authorization: Bearer $ERRORS_TOKEN" "https://www.uspeyka.com/api/errors?status=open" > errors.json
+          node -e 'const d=require("./errors.json"); const list=Array.isArray(d)?d:(d.errors||d.items||[]); for (const e of list.slice(0,15)) console.log("ERR", JSON.stringify({id:e.id,count:e.count,last:e.lastSeen||e.updatedAt,where:e.path||e.url||e.source,msg:(e.message||"").slice(0,300),stack:(e.stack||"").slice(0,900),digest:e.digest}))'
